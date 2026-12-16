@@ -1,83 +1,76 @@
-// Scroll Progress Bar Logic
-window.addEventListener("scroll", () => {
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const scrollPercent = (scrollTop / docHeight) * 100;
+// nabil.ami.bd: the line (Chapter IV · The automation)
+// gsap core + ScrollTrigger (cdnjs 3.12.5) are the only libraries.
 
-  const progressBar = document.getElementById("scroll-indicator");
-  progressBar.style.height = `${scrollPercent}%`;
-});
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HAS_GSAP = typeof window.gsap !== 'undefined';
 
-// Loading animation
-const letters = document.querySelectorAll(".loading-text span");
+// Shared heat vocabulary (family spec 1.3a): status text -> cold | heating | forged.
+function heatOf(status) {
+  if (!status) return 'forged';
+  if (/in (progress|development|revision)|preparing|draft|prototyp|building|wip|under review|submitted/i.test(status)) return 'heating';
+  if (/archiv|retired|deprecated|planning|planned|upcoming|idea/i.test(status)) return 'cold';
+  return 'forged';
+}
+// Journey dates: an open end ("Present", "Expected") is still on the anvil.
+function heatOfDates(dates) {
+  return /present|expected/i.test(dates) ? 'heating' : 'forged';
+}
 
-// Animate each letter with stagger
-gsap.to(letters, {
-  opacity: 1,
-  duration: 1.2,
-  stagger: 0.15,
-  onUpdate: function () {
-    letters.forEach((el, i) => {
-      gsap.to(el, {
-        color: "#ffffff",
-        duration: 0.2,
-        delay: i * 0.15,
-      });
-      gsap.to(el, {
-        color: "rgba(255,255,255,0.1)",
-        duration: 0.2,
-        delay: i * 0.15 + 0.4,
-      });
-      gsap.to(el.querySelector("::after"), {
-        opacity: 1,
-        duration: 0.2,
-        delay: i * 0.15,
-      });
-    });
-  },
-  onComplete: () => {
-    gsap.to("#loading", {
-      opacity: 0,
-      duration: 1,
-      delay: 0.5,
-      onComplete: () => {
-        document.getElementById("loading").style.display = "none";
-      },
-    });
-  },
-});
+// Scroll progress rail (one rAF per frame)
+(function scrollProgress() {
+  const bar = document.getElementById('scroll-indicator');
+  if (!bar) return;
+  let ticking = false;
+  function update() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    bar.style.height = `${pct}%`;
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+  update();
+})();
 
-
-// Animation for Hero Text
-gsap.from(".hero-left", {
-  opacity: 0,
-  x: -50,
-  duration: 1.2,
-  ease: "power3.out",
-});
-
-gsap.from(".hero-right", {
-  opacity: 0,
-  x: 50,
-  duration: 1.2,
-  ease: "power3.out",
-  delay: 0.3,
-});
-
-gsap.utils.toArray(".journey-card").forEach((card, index) => {
-  gsap.from(card, {
-    opacity: 0,
-    y: 80,
-    duration: .4,
-    ease: "power3.out",
-    scrollTrigger: {
-      trigger: card,
-      start: "top 85%",
-      toggleActions: "play none none reverse",
-    },
-    delay: index * 0.1,
+// Loader: the name letters warm to purple, then the curtain lifts (max ~1.2s). Skipped under reduced motion.
+(function loader() {
+  const loading = document.getElementById('loading');
+  if (!loading) return;
+  if (REDUCED || !HAS_GSAP) { loading.style.display = 'none'; return; }
+  const glows = [...document.querySelectorAll('.loading-text span')];
+  const tl = gsap.timeline({ onComplete: () => { loading.style.display = 'none'; } });
+  glows.forEach((el, i) => {
+    tl.to(el, { color: '#EDE7DA', duration: .18 }, i * .12);
+    tl.add(() => el.classList.add('is-warm'), .3 + i * .12);
   });
-});
+  tl.to(loading, { opacity: 0, duration: .4, ease: 'power2.out' }, .8);
+})();
+
+// Reveals: armed only for elements below the fold at load (family rule 1.4.2), never re-hidden.
+(function reveals() {
+  if (REDUCED || !HAS_GSAP || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const targets = [
+    ...document.querySelectorAll('#about-img, #about-text, .journey-card, .reveal-section, .project-card, .upcoming-card, .github-stat-card, .ln-head, #blog .ln-blog, .ln-contact__info, .ln-form')
+  ];
+  const fold = window.innerHeight;
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top < fold) return; // already in view: shown as is
+    gsap.from(el, {
+      opacity: 0,
+      y: el.matches('.project-card, .upcoming-card, .journey-card') ? 16 : 32,
+      duration: .7,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none', once: true }
+    });
+  });
+  // Layout shifts below the fold (GitHub stats resolving, fonts) move every trigger: keep them in sync.
+  if ('ResizeObserver' in window) {
+    let t = 0;
+    new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => ScrollTrigger.refresh(), 120); }).observe(document.body);
+  }
+})();
 
 // HERO SECTION LINE WAVES BACKGROUND
 function initLineWaves(containerId, options = {}) {
@@ -339,9 +332,11 @@ function initLineWaves(containerId, options = {}) {
 
   window.addEventListener('resize', resize);
 
-  let animationFrameId;
+  let animationFrameId = null;
+  let visible = true;
 
   function render(time) {
+    if (!visible) { animationFrameId = null; return; }
     animationFrameId = requestAnimationFrame(render);
     gl.uniform1f(uTimeLoc, time * 0.001);
 
@@ -361,6 +356,14 @@ function initLineWaves(containerId, options = {}) {
     animationFrameId = requestAnimationFrame(render);
   });
 
+  // Only draw while the hero is on screen.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible && animationFrameId === null) animationFrameId = requestAnimationFrame(render);
+    }).observe(container);
+  }
+
   return {
     destroy: () => {
       cancelAnimationFrame(animationFrameId);
@@ -376,175 +379,151 @@ function initLineWaves(containerId, options = {}) {
   };
 }
 
-initLineWaves('line-waves-container', {
-  speed: 0.3,
-  innerLineCount: 32,
-  outerLineCount: 36,
-  warpIntensity: 1.0,
-  rotation: -45,
-  brightness: 0.2,
-  color1: '#1DCD9F',
-  color2: '#1DCD9F',
-  color3: '#1DCD9F',
-  enableMouseInteraction: true,
-  mouseInfluence: 2.0
-});
 
-
-
-gsap.registerPlugin(ScrollTrigger);
-  
-gsap.utils.toArray('.fade-in').forEach((el) => {
-  gsap.from(el, {
-    scrollTrigger: {
-      trigger: el,
-      start: "top 85%",
-      toggleActions: "play none none none"
-    },
-    opacity: 0,
-    y: 40,
-    duration: 1.2,
-    ease: "power3.out",
+// Hero line waves: the site's signature backdrop (kept, retuned to the purple temper; off under reduced motion).
+if (!REDUCED) {
+  initLineWaves('line-waves-container', {
+    speed: 0.22,
+    innerLineCount: 32,
+    outerLineCount: 36,
+    warpIntensity: 1.0,
+    rotation: -45,
+    brightness: 0.16,
+    color1: '#B98BC6',
+    color2: '#8A90A0',
+    color3: '#B98BC6',
+    enableMouseInteraction: true,
+    mouseInfluence: 2.0
   });
-});
+}
 
-gsap.from(".project-card", {
-  scrollTrigger: {
-    trigger: ".project-card",
-    start: "top 85%",
-    toggleActions: "play none none reset"
-  },
-  opacity: 0,
-  y: 60,
-  duration: 1,
-  ease: "power3.out"
-});
-  
-  gsap.from("#about-img", {
-    scrollTrigger: {
-      trigger: "#about-img",
-      start: "top 80%",
-      toggleActions: "play none none reset",
-    },
-    opacity: 0,
-    x: -100,
-    duration: .4,
-    ease: "power3.out"
-  });
-  
+// The conveyor: wires drawn between node ports, like an n8n canvas made of forge steel.
+// A run is a [data-conveyor-run] wrapper (projects -> upcoming) or a lone [data-conveyor] list (journey).
+(function conveyor() {
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const PORT_Y = 42;  // port centre, level with the stamp
+  const R = 10;       // corner radius for orthogonal wires
 
-  gsap.from("#about-text", {
-    scrollTrigger: {
-      trigger: "#about-text",
-      start: "top 80%",
-      toggleActions: "play none none reset",
-    },
-    opacity: 0,
-    y: 50,
-    duration: .4,
-    ease: "power3.out",
-    delay: 0.2
-  });
-  
-  gsap.from("#techstack h2", {
-    scrollTrigger: {
-      trigger: "#techstack",
-      start: "top 80%",
-      toggleActions: "play none none reset"
-    },
-    opacity: 0,
-    y: -40,
-    duration: 1.2,
-    ease: "power3.out"
-  });
-  
-  gsap.utils.toArray("#techstack .group").forEach((card, i) => {
-    gsap.from(card, {
-      scrollTrigger: {
-        trigger: card,
-        start: "top 85%",
-        toggleActions: "play none none reset"
-      },
-      opacity: 0,
-      y: 50,
-      duration: 1,
-      ease: "power3.out",
-      delay: i * 0.1,
-    });
+  // Apply the heat vocabulary from each node's stated status.
+  document.querySelectorAll('.cv-node[data-status]').forEach((node) => {
+    const inJourney = !!node.closest('#journey');
+    const heat = inJourney ? heatOfDates(node.dataset.status) : heatOf(node.dataset.status);
+    node.classList.remove('is-cold', 'is-heating', 'is-forged');
+    node.classList.add(`is-${heat}`);
+    const pill = node.querySelector('.gs-pill');
+    if (pill) { pill.classList.remove('is-cold', 'is-heating', 'is-forged'); pill.classList.add(`is-${heat}`); }
   });
 
-  gsap.utils.toArray('.tech-category').forEach((section, index) => {
-    gsap.from(section, {
-      opacity: 0,
-      y: 60,
-      duration: 0.8,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: section,
-        start: "top 80%",
-        toggleActions: "play none none reverse"
-      }
-    });
-  });
+  const roots = [
+    ...document.querySelectorAll('[data-conveyor-run]'),
+    ...[...document.querySelectorAll('[data-conveyor]')].filter((el) => !el.closest('[data-conveyor-run]'))
+  ];
+  if (!roots.length) return;
+  document.documentElement.classList.add('cv-ready');
 
-  gsap.utils.toArray('.reveal-section').forEach(section => {
-    gsap.from(section, {
-      opacity: 0,
-      y: 60,
-      duration: 1,
-      scrollTrigger: {
-        trigger: section,
-        start: "top 80%",
-        toggleActions: "play none none reset"
-      }
-    });
-  });
+  // Offsets ignore transforms, so wires sit where nodes land, even mid-reveal.
+  function offsetIn(el, root) {
+    let x = 0, y = 0, n = el;
+    while (n && n !== root) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+  }
 
-  // Up coming projects
+  // Orthogonal polyline with rounded corners.
+  function ortho(pts) {
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [px, py] = pts[i - 1], [cx, cy] = pts[i], [nx, ny] = pts[i + 1];
+      const r1 = Math.min(R, Math.hypot(cx - px, cy - py) / 2), r2 = Math.min(R, Math.hypot(nx - cx, ny - cy) / 2);
+      const r = Math.min(r1, r2);
+      const ax = cx - Math.sign(cx - px) * r, ay = cy - Math.sign(cy - py) * r;
+      const bx = cx + Math.sign(nx - cx) * r, by = cy + Math.sign(ny - cy) * r;
+      d += ` L${ax} ${ay} Q${cx} ${cy} ${bx} ${by}`;
+    }
+    const last = pts[pts.length - 1];
+    return d + ` L${last[0]} ${last[1]}`;
+  }
 
-  gsap.utils.toArray(".upcoming-card").forEach((card, i) => {
-    gsap.from(card, {
-      scrollTrigger: {
-        trigger: "#upcoming-projects",
-        start: "top 85%",
-        toggleActions: "play none none reset"
-      },
-      opacity: 0,
-      y: 60,
-      duration: 1,
-      ease: "power3.out",
-      delay: i * 0.15,
-    });
-  });
+  function gutterOf(node) {
+    const list = node.closest('.cv');
+    const pad = list ? parseFloat(getComputedStyle(list).paddingLeft) : 0;
+    return pad > 0 ? pad / 2 : 24;
+  }
 
-  // Animated Download Button Functionality
-  document.addEventListener('DOMContentLoaded', function() {
-    const downloadInput = document.querySelector('.download-label .download-input');
-    const downloadLink = document.querySelector('a[download]');
-    
-    if (downloadInput && downloadLink) {
-      downloadInput.addEventListener('change', function() {
-        if (this.checked) {
-          // Trigger the download after animation starts
-          setTimeout(() => {
-            // Create a temporary link to trigger download
-            const tempLink = document.createElement('a');
-            tempLink.href = downloadLink.href;
-            tempLink.download = downloadLink.download || 'resume.pdf';
-            document.body.appendChild(tempLink);
-            tempLink.click();
-            document.body.removeChild(tempLink);
-            
-            // Reset the checkbox after animation completes
-            setTimeout(() => {
-              this.checked = false;
-            }, 4000); // Reset after animation completes
-          }, 500); // Small delay to let animation start
+  function draw(root) {
+    root.querySelectorAll(':scope > .cv-wires, :scope > .cv-dot').forEach((el) => el.remove());
+    const nodes = [...root.querySelectorAll('.cv-node')];
+    if (!nodes.length) return;
+    const svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('class', 'cv-wires');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', root.offsetWidth);
+    svg.setAttribute('height', root.offsetHeight);
+    const box = nodes.map((n) => offsetIn(n, root));
+    const paths = [];
+
+    nodes.forEach((node, i) => {
+      const N = box[i], g = gutterOf(node);
+      const inX = N.x, inY = N.y + PORT_Y;
+      let pts;
+      if (i === 0) {
+        // the line's input: from above when stacked, from the left on a grid row
+        const stacked = nodes.length > 1 && Math.abs(box[1].x - N.x) < 2;
+        pts = stacked ? [[N.x - g, Math.max(0, N.y - 24)], [N.x - g, inY], [inX, inY]] : [[N.x - 24, inY], [inX, inY]];
+      } else {
+        const P = box[i - 1], outX = P.x + P.w, outY = P.y + PORT_Y;
+        if (N.x >= outX - 1 && Math.abs(N.y - P.y) < P.h) {
+          // next node to the right: a smooth curve port to port
+          const dx = Math.max(16, (inX - outX) / 2);
+          paths.push({ d: `M${outX} ${outY} C${outX + dx} ${outY} ${inX - dx} ${inY} ${inX} ${inY}`, heat: heatClass(node) });
+          return;
+        } else if (Math.abs(N.x - P.x) < 2) {
+          // stacked: the wire runs down the left gutter and steps into each port
+          pts = [[N.x - g, P.y + PORT_Y], [N.x - g, inY], [inX, inY]];
+        } else {
+          // wrap to the next row: out, down under the row, back along the gutter, into the port
+          const y = P.y + P.h + 24;
+          pts = [[outX, outY], [outX + 16, outY], [outX + 16, y], [N.x - g, y], [N.x - g, inY], [inX, inY]];
         }
-      });
+      }
+      paths.push({ d: ortho(pts), heat: heatClass(node) });
+    });
+
+    paths.forEach(({ d, heat }) => {
+      const p = document.createElementNS(SVGNS, 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('class', `is-${heat}`);
+      svg.appendChild(p);
+      if (heat === 'heating' && !REDUCED) {
+        const dot = document.createElement('span');
+        dot.className = 'cv-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        dot.style.offsetPath = `path('${d}')`;
+        root.appendChild(dot);
+      }
+    });
+    root.insertBefore(svg, root.firstChild);
+  }
+
+  function heatClass(node) {
+    return node.classList.contains('is-heating') ? 'heating' : node.classList.contains('is-cold') ? 'cold' : 'forged';
+  }
+
+  roots.forEach((root) => {
+    let raf = 0;
+    const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => draw(root)); };
+    redraw();
+    if ('ResizeObserver' in window) new ResizeObserver(redraw).observe(root);
+    else window.addEventListener('resize', redraw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+    // the travelling dots run only while their wires are on screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((e) => root.classList.toggle('in-view', e.isIntersecting));
+      }).observe(root);
     }
   });
-  
+})();
+
 // Contact Form Functionality
 document.addEventListener('DOMContentLoaded', function() {
   const contactForm = document.getElementById('contactForm');
@@ -665,7 +644,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!validation.isValid) {
           this.classList.add('border-red-500');
           const errorDiv = document.createElement('div');
-          errorDiv.className = 'validation-error text-red-500 text-sm mt-1';
+          errorDiv.className = 'validation-error';
           errorDiv.innerHTML = validation.errors.join('<br>');
           messageContainer.appendChild(errorDiv);
           
@@ -678,7 +657,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
           this.classList.add('border-green-500');
           const successDiv = document.createElement('div');
-          successDiv.className = 'validation-success text-green-500 text-sm mt-1';
+          successDiv.className = 'validation-success';
           successDiv.textContent = 'Message looks good!';
           messageContainer.appendChild(successDiv);
           
@@ -767,7 +746,7 @@ ${data.message}
         
         const mailtoLink = `mailto:ann.n.nabil@gmail.com?subject=${emailSubject}&body=${emailBody}`;
         
-        showMessage(`Form submission failed. <a href="${mailtoLink}" class="underline">Click here to send email directly</a> or try again later.`, 'error');
+        showMessage(`Form submission failed. <a href="${mailtoLink}">Click here to send email directly</a> or try again later.`, 'error');
       } finally {
         // Reset button state
         submitBtn.disabled = false;
@@ -779,7 +758,7 @@ ${data.message}
 
   function showMessage(text, type) {
     messageText.innerHTML = text;
-    formMessage.className = `mt-4 p-4 rounded-lg ${type === 'success' ? 'bg-green-100 text-green-700 border border-green-200' : 'bg-red-100 text-red-700 border border-red-200'}`;
+    formMessage.className = `ln-msg ${type === 'success' ? 'is-success' : 'is-error'}`;
     formMessage.classList.remove('hidden');
     
     // Auto-hide message after 8 seconds
@@ -788,12 +767,11 @@ ${data.message}
     }, 8000);
   }
 });
-  
-// Performance Optimizations - Lazy Loading
+
+// Image lazy-loader (for any img[data-src])
 document.addEventListener('DOMContentLoaded', function() {
-  // Lazy loading for images
   const lazyImages = document.querySelectorAll('img[data-src]');
-  
+  if (!lazyImages.length || !('IntersectionObserver' in window)) return;
   const imageObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -804,261 +782,153 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
   });
-
-  lazyImages.forEach(img => {
-    imageObserver.observe(img);
-  });
-
-  // Preload critical images
-  const criticalImages = [
-    './assets/professional image_Ann Naser Nabil.png',
-    './assets/cursor.png'
-  ];
-
-  criticalImages.forEach(src => {
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.as = 'image';
-    link.href = src;
-    document.head.appendChild(link);
-  });
-
-  // Optimize scroll performance
-  let ticking = false;
-  
-  function updateScrollIndicator() {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercent = (scrollTop / docHeight) * 100;
-
-    const progressBar = document.getElementById("scroll-indicator");
-    if (progressBar) {
-      progressBar.style.height = `${scrollPercent}%`;
-    }
-    
-    ticking = false;
-  }
-
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      requestAnimationFrame(updateScrollIndicator);
-      ticking = true;
-    }
-  });
-
-  // Service Worker registration for PWA features
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js')
-        .then(registration => {
-          console.log('SW registered: ', registration);
-        })
-        .catch(registrationError => {
-          console.log('SW registration failed: ', registrationError);
-        });
-    });
-  }
+  lazyImages.forEach(img => imageObserver.observe(img));
 });
-  
+
 // GitHub API Integration
 document.addEventListener('DOMContentLoaded', function() {
   const username = 'AnnNaserNabil';
-  
-  // GitHub API endpoints
   const endpoints = {
     user: `https://api.github.com/users/${username}`,
     repos: `https://api.github.com/users/${username}/repos`,
     activity: `https://api.github.com/users/${username}/events`
   };
+  const live = document.getElementById('githubLive');
+  const unavailable = document.getElementById('githubUnavailable');
+  const stats = document.getElementById('githubStats');
 
-  // Fetch GitHub user data
+  function setStat(id, value) {
+    const el = document.getElementById(id);
+    el.textContent = value;
+    el.classList.remove('is-loading');
+  }
+
+  // Rate-limited or offline: one honest line instead of permanent placeholders.
+  function showUnavailable() {
+    if (live) live.hidden = true;
+    if (unavailable) unavailable.hidden = false;
+  }
+
   async function fetchGitHubData() {
     try {
       const [userResponse, reposResponse] = await Promise.all([
         fetch(endpoints.user),
         fetch(endpoints.repos)
       ]);
+      if (!userResponse.ok || !reposResponse.ok) throw new Error(`GitHub API ${userResponse.status}/${reposResponse.status}`);
 
-      if (userResponse.ok && reposResponse.ok) {
-        const userData = await userResponse.json();
-        const reposData = await reposResponse.json();
+      const userData = await userResponse.json();
+      const reposData = await reposResponse.json();
 
-        // Update stats
-        document.getElementById('githubRepos').textContent = userData.public_repos;
-        document.getElementById('githubFollowers').textContent = userData.followers;
-        
-        // Calculate total stars
-        const totalStars = reposData.reduce((sum, repo) => sum + repo.stargazers_count, 0);
-        document.getElementById('githubStars').textContent = totalStars;
+      setStat('githubRepos', userData.public_repos);
+      setStat('githubFollowers', userData.followers);
+      setStat('githubStars', reposData.reduce((sum, repo) => sum + repo.stargazers_count, 0));
 
-        // Calculate recent commits (last 30 days)
-        const thirtyDaysAgo = new Date();
-        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-        
+      // Recent commits (last 30 days)
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+      try {
         const commitsResponse = await fetch(`https://api.github.com/search/commits?q=author:${username}+committer-date:>${thirtyDaysAgo.toISOString().split('T')[0]}`);
         if (commitsResponse.ok) {
           const commitsData = await commitsResponse.json();
-          document.getElementById('githubCommits').textContent = commitsData.total_count;
+          setStat('githubCommits', commitsData.total_count);
+        } else {
+          setStat('githubCommits', '—');
         }
-
-        // Load activity feed
-        loadGitHubActivity();
-        
-        // Load language stats
-        loadGitHubLanguages(reposData);
+      } catch (e) {
+        setStat('githubCommits', '—');
       }
+      stats.removeAttribute('aria-busy');
+
+      loadGitHubActivity();
+      loadGitHubLanguages(reposData);
     } catch (error) {
       console.error('Error fetching GitHub data:', error);
-      // Show fallback data
-      document.getElementById('githubRepos').textContent = '15+';
-      document.getElementById('githubStars').textContent = '25+';
-      document.getElementById('githubFollowers').textContent = '10+';
-      document.getElementById('githubCommits').textContent = '50+';
+      showUnavailable();
     }
   }
 
-  // Load GitHub activity
   async function loadGitHubActivity() {
+    const activityContainer = document.getElementById('githubActivity');
     try {
       const response = await fetch(endpoints.activity);
-      if (response.ok) {
-        const activityData = await response.json();
-        const activityContainer = document.getElementById('githubActivity');
-        
-        // Clear loading state
-        activityContainer.innerHTML = '';
-        
-        // Show recent activity (last 5 events)
-        const recentActivity = activityData.slice(0, 5);
-        
-        recentActivity.forEach(event => {
-          const activityItem = createActivityItem(event);
-          activityContainer.appendChild(activityItem);
-        });
-      }
+      if (!response.ok) throw new Error(`GitHub API ${response.status}`);
+      const activityData = await response.json();
+      activityContainer.innerHTML = '';
+      activityData.slice(0, 5).forEach(event => activityContainer.appendChild(createActivityItem(event)));
+      if (!activityContainer.children.length) activityContainer.innerHTML = '<p class="ln-feed__loading">No public activity yet.</p>';
     } catch (error) {
       console.error('Error loading GitHub activity:', error);
+      showUnavailable();
+    } finally {
+      activityContainer.removeAttribute('aria-busy');
     }
   }
 
-  // Create activity item element
   function createActivityItem(event) {
     const item = document.createElement('div');
-    item.className = 'flex items-center space-x-4 p-4 bg-[#0a0a0a] rounded-lg border border-gray-800';
-    
-    const eventType = event.type;
+    item.className = 'ln-act';
     const repoName = event.repo?.name || 'Unknown Repository';
     const createdAt = new Date(event.created_at).toLocaleDateString();
-    
     let icon, text;
-    
-    switch(eventType) {
-      case 'PushEvent':
-        icon = 'fas fa-code';
-        text = `Pushed to ${repoName}`;
-        break;
-      case 'CreateEvent':
-        icon = 'fas fa-plus';
-        text = `Created ${repoName}`;
-        break;
-      case 'ForkEvent':
-        icon = 'fas fa-code-branch';
-        text = `Forked ${repoName}`;
-        break;
-      case 'WatchEvent':
-        icon = 'fas fa-star';
-        text = `Starred ${repoName}`;
-        break;
-      default:
-        icon = 'fas fa-circle';
-        text = `Activity in ${repoName}`;
+    switch (event.type) {
+      case 'PushEvent': icon = 'fas fa-code'; text = `Pushed to ${repoName}`; break;
+      case 'CreateEvent': icon = 'fas fa-plus'; text = `Created ${repoName}`; break;
+      case 'ForkEvent': icon = 'fas fa-code-branch'; text = `Forked ${repoName}`; break;
+      case 'WatchEvent': icon = 'fas fa-star'; text = `Starred ${repoName}`; break;
+      default: icon = 'fas fa-circle'; text = `Activity in ${repoName}`;
     }
-    
     item.innerHTML = `
-      <div class="w-10 h-10 bg-[#1DCD9F] rounded-full flex items-center justify-center">
-        <i class="${icon} text-white"></i>
-      </div>
-      <div class="flex-1">
-        <p class="text-white font-medium">${text}</p>
-        <p class="text-gray-400 text-sm">${createdAt}</p>
-      </div>
-      <a href="https://github.com/${repoName}" target="_blank" class="text-[#1DCD9F] hover:text-[#17b890]">
-        <i class="fas fa-external-link-alt"></i>
-      </a>
-    `;
-    
+      <span class="gs-stamp" aria-hidden="true"><i class="${icon}"></i></span>
+      <div><p class="ln-act__t"></p><p class="ln-act__d"></p></div>
+      <a class="ln-act__a" target="_blank"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>`;
+    item.querySelector('.ln-act__t').textContent = text;
+    item.querySelector('.ln-act__d').textContent = createdAt;
+    const link = item.querySelector('.ln-act__a');
+    link.href = `https://github.com/${repoName}`;
+    link.setAttribute('aria-label', `Open ${repoName} on GitHub`);
     return item;
   }
 
-  // Load GitHub languages
   function loadGitHubLanguages(reposData) {
     const languageStats = {};
-    
     reposData.forEach(repo => {
-      if (repo.language) {
-        languageStats[repo.language] = (languageStats[repo.language] || 0) + 1;
-      }
+      if (repo.language) languageStats[repo.language] = (languageStats[repo.language] || 0) + 1;
     });
-    
-    // Sort languages by frequency
-    const sortedLanguages = Object.entries(languageStats)
-      .sort(([,a], [,b]) => b - a)
-      .slice(0, 6);
-    
+    const sortedLanguages = Object.entries(languageStats).sort(([, a], [, b]) => b - a).slice(0, 6);
     const languagesContainer = document.getElementById('githubLanguages');
     languagesContainer.innerHTML = '';
-    
     sortedLanguages.forEach(([language, count]) => {
-      const languageCard = document.createElement('div');
-      languageCard.className = 'bg-[#111] p-4 rounded-xl border border-gray-800 text-center hover:border-[#1DCD9F] transition-all duration-300';
-      
-      languageCard.innerHTML = `
-        <div class="text-2xl font-bold text-[#1DCD9F] mb-2">${language}</div>
-        <div class="text-gray-400 text-sm">${count} repositories</div>
-      `;
-      
-      languagesContainer.appendChild(languageCard);
+      const card = document.createElement('div');
+      card.className = 'gs-plate ln-lang';
+      card.innerHTML = '<div class="ln-lang__n"></div><div class="ln-lang__c"></div>';
+      card.querySelector('.ln-lang__n').textContent = language;
+      card.querySelector('.ln-lang__c').textContent = `${count} repositories`;
+      languagesContainer.appendChild(card);
     });
+    if (sortedLanguages.length) document.getElementById('githubLanguagesWrap').hidden = false;
   }
 
-  // Initialize GitHub data loading
   fetchGitHubData();
 });
-  
+
 // Back to Top Button Functionality
 const backToTopButton = document.getElementById('backToTop');
-
-// Show/hide button based on scroll position
 window.addEventListener('scroll', () => {
-  if (window.scrollY > 300) {
-    backToTopButton.classList.add('show');
-  } else {
-    backToTopButton.classList.remove('show');
-  }
-});
-
-// Scroll to top when button is clicked
+  backToTopButton.classList.toggle('show', window.scrollY > 300);
+}, { passive: true });
 backToTopButton.addEventListener('click', () => {
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
+  window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
 });
 
+// Click the progress rail to jump
 document.addEventListener('DOMContentLoaded', function() {
   const scrollBar = document.getElementById('scroll-bar');
-  if (scrollBar) {
-    scrollBar.addEventListener('click', function(e) {
-      const rect = scrollBar.getBoundingClientRect();
-      const clickY = e.clientY - rect.top;
-      const percent = clickY / rect.height;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const targetScroll = percent * docHeight;
-      window.scrollTo({
-        top: targetScroll,
-        behavior: 'smooth'
-      });
-    });
-  }
+  if (!scrollBar) return;
+  scrollBar.addEventListener('click', function(e) {
+    const rect = scrollBar.getBoundingClientRect();
+    const percent = (e.clientY - rect.top) / rect.height;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo({ top: percent * docHeight, behavior: REDUCED ? 'auto' : 'smooth' });
+  });
 });
-  

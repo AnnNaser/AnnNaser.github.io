@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-gs-site="ami">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio / Ann Naser Nabil</title>
-    
-    
+    <meta name="theme-color" content="#141720" />
+    <link rel="preload" href="glyphsmith/fonts/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="glyphsmith/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="tw.css" />
+    <link rel="stylesheet" href="glyphsmith/glyphsmith-family.css" />
     <link rel="stylesheet" href="styles.css" />
     <link
       rel="stylesheet"
@@ -19,850 +21,586 @@
     <link rel="icon" href="./assets/android-chrome-512x512.png" type="image/png" sizes="512x512">
     <link rel="icon" href="./assets/android-chrome-512x512.png" type="image/png" sizes="32x32">
     <link rel="icon" href="./assets/android-chrome-512x512.png" type="image/png" sizes="16x16">
-    <link rel="apple-touch-icon" href="./assets/android-chrome-512x512.png"> 
+    <link rel="apple-touch-icon" href="./assets/android-chrome-512x512.png">
     <link rel="me" href="https://glyphsmith.dev/" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://glyphsmith.dev/#person","name":"Ann Naser Nabil","url":"https://glyphsmith.dev/","mainEntityOfPage":"https://nabil.ami.bd/","worksFor":{"@type":"Organization","@id":"https://glyphsmith.dev/#org","name":"Glyphsmith","url":"https://glyphsmith.dev/"},"sameAs":["https://glyphsmith.dev/","https://github.com/nabil0x","https://www.linkedin.com/in/ann-naser-nabil","https://scholar.google.com/citations?user=QtwobpUAAAAJ","https://orcid.org/0009-0006-3561-045X","https://x.com/ann_naser","https://huggingface.co/AnnNaserNabil","https://ann.iam.bd/","https://nabil.iam.bd/","https://nabil.dev.bd/","https://ubermensch.is-a.dev/","https://ann-naser-nabil.github.io/"]}</script>
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
+    <a class="ln-skip" href="#about">Skip to content</a>
+
+    <!-- Header: family lockup (Chapter IV) + in-page anchors -->
+    <header class="ln-header">
+      <div class="ln-header__in">
+        <div class="gs-lockup">
+          <a class="gs-lockup__s" href="https://glyphsmith.dev/" rel="me" aria-label="Glyphsmith: the hub and the last chapter"><svg viewBox="0 0 413.5 258" aria-hidden="true" focusable="false"><path d="M3.38 50.87L5.1 52.24L6.86 53.57L8.64 54.85L10.44 56.1L12.27 57.3L14.13 58.47L16 59.6L17.9 60.69L19.81 61.74L21.75 62.76L23.71 63.74L25.68 64.69L29.68 66.48L33.75 68.14L35.81 68.92L39.96 70.4L44.16 71.76L46.27 72.4L50.54 73.6L52.68 74.16L56.99 75.2L59.15 75.69L63.49 76.61L70.03 77.82L76.58 78.87L83.12 79.77L90.08 80.59L90.08 48L0 48L1.67 49.46ZM112 128L112 41L97.5 41L97.5 128ZM131.5 63L161.5 33L119.42 33L119.42 130L135.76 142.74L173.5 105ZM9.55 71.15L10.97 73.23L12.46 75.26L14.01 77.25L15.64 79.2L17.33 81.1L19.09 82.96L20.9 84.77L22.77 86.54L24.7 88.27L26.67 89.95L28.7 91.58L30.78 93.17L32.89 94.72L35.05 96.22L37.25 97.67L39.48 99.08L41.75 100.45L44.05 101.77L46.38 103.04L48.73 104.27L51.1 105.45L53.5 106.58L55.91 107.67L58.34 108.72L60.78 109.71L63.23 110.66L65.69 111.57L68.15 112.42L70.62 113.23L73.08 113.99L75.54 114.71L77.99 115.38L80.44 116L82.87 116.57L85.29 117.09L87.69 117.57L90.08 118L90.08 88.05L86.59 87.67L82.2 87.13L75.46 86.21L68.74 85.13L64.32 84.33L62.07 83.89L59.76 83.42L55.35 82.45L50.8 81.34L46.44 80.17L44.22 79.53L39.81 78.17L37.52 77.41L33.27 75.9L28.96 74.22L24.7 72.4L22.59 71.44L20.5 70.43L18.3 69.33L16.24 68.25L14.2 67.12L12.17 65.96L10.17 64.75L8.19 63.5L6.23 62.21L3.86 60.56L4.68 62.4L5.77 64.66L6.95 66.86L8.21 69.03ZM139.31 169.78L139.01 172.27L138.66 174.71L138.26 177.11L137.8 179.46L137.3 181.75L136.75 183.98L136.15 186.13L135.5 188.22L134.81 190.22L134.08 192.14L133.31 193.96L132.5 195.7L131.66 197.33L130.78 198.86L129.87 200.28L128.93 201.59L127.97 202.79L126.98 203.87L125.97 204.83L124.94 205.66L123.89 206.37L122.83 206.96L121.76 207.41L120.68 207.74L119.59 207.93L118.5 208L101 208L84.71 224.29L143.46 224.29L176.12 191.62L140 155.5L139.97 159.58L139.89 162.16L139.75 164.72L139.56 167.27ZM79 231.71L79 258L141.29 258L141.29 231.71ZM413.5 33L248.5 33L266.79 51.29L413.5 51.29ZM295.92 120.15L299.01 117.53L302.1 114.99L305.2 112.53L308.31 110.15L311.43 107.84L314.55 105.62L317.68 103.47L320.82 101.4L323.97 99.41L327.12 97.49L330.28 95.66L333.45 93.9L336.62 92.22L339.81 90.62L343 89.1L346.19 87.65L349.4 86.29L352.61 85L355.83 83.79L359.05 82.65L362.29 81.6L365.53 80.62L368.78 79.73L372.03 78.91L375.3 78.16L378.57 77.5L381.85 76.91L385.13 76.41L388.43 75.98L391.73 75.62L395.03 75.35L398.35 75.16L401.67 75.04L405 75L405 58.71L274.21 58.71L278.5 63L236.5 105L273.25 141.75L280.6 134.4L283.65 131.39L286.71 128.46L289.77 125.61L292.84 122.84ZM289.32 207.74L288.24 207.41L287.17 206.96L286.11 206.37L285.06 205.66L284.03 204.83L283.02 203.87L282.03 202.79L281.07 201.59L280.13 200.28L279.22 198.86L278.34 197.33L277.5 195.7L276.69 193.96L275.92 192.14L275.19 190.22L274.5 188.22L273.85 186.13L273.25 183.98L272.7 181.75L272.2 179.46L271.74 177.11L271.34 174.71L270.99 172.27L270.69 169.78L270.44 167.27L270.25 164.72L270.11 162.16L270.03 159.58L270 155.5L233.88 191.62L266.54 224.29L325.29 224.29L309 208L291.5 208L290.41 207.93ZM228.62 196.88L205 220.5L181.38 196.88L148.71 229.54L148.71 258L164.71 246L245.29 246L261.29 258L261.29 229.54ZM331 258L331 231.71L268.71 231.71L268.71 258ZM142 63L226 147L205 168L184 147L184 115.5L178.75 110.25L142 147L205 210L268 147L184 63L205 42L226 63L226 94.5L231.25 99.75L268 63L205 0Z"/></svg></a>
+          <a class="gs-lockup__name ln-wordmark" href="/">Ann Naser Nabil</a>
+          <span class="gs-chmark"><b>Ch. IV</b><span class="gs-chmark__t"> · The automation</span></span>
+        </div>
+        <nav class="ln-nav" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#journey">Journey</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact-form">Contact</a>
+        </nav>
+      </div>
+    </header>
+
     <!-- Scroll Progress Bar -->
-<div id="scroll-bar" class="fixed right-6 top-1/2 transform -translate-y-1/2 h-64 w-1.5 bg-gray-700 rounded-full z-50 hidden sm:block">
-  <div id="scroll-indicator" class="bg-[#1DCD9F] h-0 w-full rounded-full transition-all duration-300 ease-out shadow-md shadow-[#1DCD9F]"></div>
-</div>
+    <div id="scroll-bar" class="ln-progress" aria-hidden="true">
+      <div id="scroll-indicator" class="ln-progress__fill"></div>
+    </div>
+
     <!-- Loading Animation -->
-<div id="loading">
-  <div class="loading-text" id="name-loader">
-    <span data-text="A">A</span>
-    <span data-text="N">N</span>
-    <span data-text="N">N</span>
-  </div>
-</div>
+    <div id="loading" aria-hidden="true">
+      <div class="loading-text" id="name-loader">
+        <span data-text="A">A</span>
+        <span data-text="N">N</span>
+        <span data-text="N">N</span>
+      </div>
+    </div>
 
+    <main id="main">
     <!-- Hero Section -->
-<section class="relative w-full min-h-screen flex justify-center items-center text-white overflow-hidden" style="background-color: #000000">
-  <!-- Hero Line Waves Background -->
-  <div id="line-waves-container" class="absolute w-full h-full top-0 left-0" style="z-index: 0"></div>
+    <section class="ln-hero" id="top">
+      <!-- Hero line waves: the site's signature backdrop, tuned to the purple temper -->
+      <div id="line-waves-container" class="ln-hero__waves" aria-hidden="true"></div>
 
-  <!-- Hero Content -->
-  <div class="container mx-auto text-center relative" style="z-index: 1">
-    <h1 class="text-5xl font-bold">
-      <span class="text-white mr-2">Hi, I'm</span>
-      <button class="button" data-text="ANN NASER NABIL"><span class="actual-text">ANN NASER NABIL</span><span aria-hidden="true" class="hover-text">ANN NASER NABIL</span></button>
-    </h1>
-    <p class="lead text-gray-200 mt-3">
-      Automation Engineer | AI & Data Systems specialist building intelligent solutions.
-    </p>
-    <a href="#projects" class="shadow__btn mt-4">View Projects</a>
-  </div>
-</section>
+      <div class="ln-hero__in">
+        <h1 class="ln-hero__h1">
+          <span class="ln-hero__hi">Hi, I'm</span>
+          <span class="ln-name"><span class="ln-name__text">ANN NASER NABIL</span><span aria-hidden="true" class="ln-name__hover">ANN NASER NABIL</span></span>
+        </h1>
+        <p class="ln-hero__lead">
+          Automation Engineer | AI &amp; Data Systems specialist building intelligent solutions.
+        </p>
+        <p class="gs-opening ln-hero__opening"><span class="gs-opening__mark">Chapter IV · The automation</span> Research needs pipelines that run without me. This is the automation work: workflows, APIs and agents that do the repetitive part.</p>
+
+        <ol class="ln-chain" aria-label="The automation chain: Webhook, n8n, API, Python, PostgreSQL">
+          <li><span class="gs-stamp gs-stamp--wide is-cold">Webhook</span></li>
+          <li><span class="gs-stamp gs-stamp--wide is-forged">n8n</span></li>
+          <li><span class="gs-stamp gs-stamp--wide is-cold">API</span></li>
+          <li><span class="gs-stamp gs-stamp--wide is-cold">Python</span></li>
+          <li><span class="gs-stamp gs-stamp--wide is-cold">PostgreSQL</span></li>
+        </ol>
+
+        <a href="#projects" class="gs-btn gs-btn--hot ln-hero__cta">View Projects</a>
+      </div>
+    </section>
 
     <!-- About Me Section -->
-<section id="about" class="bg-black text-white py-20 px-6">
-  <div
-    class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-10 px-4"
-  >
-    <!-- Profile Image -->
-    <div
-      class="flex-shrink-0 w-64 h-64 rounded-xl overflow-hidden shadow-lg grayscale hover:grayscale-0 transition duration-500"
-      id="about-img"
-    >
-      <img
-        src="./assets/professional image_Ann Naser Nabil.png"
-        alt="Ann Naser Nabil"
-        class="w-full h-full object-cover"
-      />
-    </div>
+    <section id="about" class="ln-section">
+      <div class="ln-wrap ln-about">
+        <!-- Profile Image -->
+        <div class="ln-about__photo gs-plate" id="about-img">
+          <img
+            src="./assets/professional image_Ann Naser Nabil.png"
+            alt="Ann Naser Nabil"
+            width="256" height="256"
+          />
+        </div>
 
-    <!-- Text Content -->
-    <div class="max-w-2xl" id="about-text">
-      <h2 class="text-3xl md:text-4xl font-semibold leading-snug mb-4">
-        I'm <span class="text-[#1DCD9F] font-bold">Ann Naser Nabil</span>, an
-        Automation Engineer specializing in AI, Data Systems, and intelligent workflow automation.
-      </h2>
+        <!-- Text Content -->
+        <div class="ln-about__text" id="about-text">
+          <h2 class="ln-about__h2">
+            I'm <span class="ln-em">Ann Naser Nabil</span>, an
+            Automation Engineer specializing in AI, Data Systems, and intelligent workflow automation.
+          </h2>
 
-      <p class="text-gray-300 text-lg leading-relaxed mb-6">
-        Currently working as an Automation Operation Specialist at Khub Soja in Dhaka, Bangladesh. 
-        I design and maintain automation workflows using n8n, integrate APIs and webhooks, and build 
-        intelligent systems that streamline operational processes and reduce manual workload.
-      </p>
+          <p>
+            Currently working as an Automation Operation Specialist at Khub Soja in Dhaka, Bangladesh.
+            I design and maintain automation workflows using n8n, integrate APIs and webhooks, and build
+            intelligent systems that streamline operational processes and reduce manual workload.
+          </p>
 
-      <p class="text-gray-300 text-lg leading-relaxed mb-6">
-        I'm passionate about
-        <span class="text-[#1DCD9F] font-bold">Python</span>,
-        <span class="text-[#1DCD9F] font-bold">AI/ML</span>,
-        <span class="text-[#1DCD9F] font-bold">NLP</span>,
-        <span class="text-[#1DCD9F] font-bold">Automation</span>, and building 
-        data-driven solutions that make a real impact. With expertise in RAG, Agentic AI, and 
-        workflow automation, I transform complex challenges into elegant, efficient systems.
-      </p>
+          <p>
+            I'm passionate about
+            <span class="ln-em">Python</span>,
+            <span class="ln-em">AI/ML</span>,
+            <span class="ln-em">NLP</span>,
+            <span class="ln-em">Automation</span>, and building
+            data-driven solutions that make a real impact. With expertise in RAG, Agentic AI, and
+            workflow automation, I transform complex challenges into elegant, efficient systems.
+          </p>
 
-      <!-- Social Icons -->
-      <ul class="example-2">
-        <li class="icon-content">
-          <a
-            href="https://github.com/AnnNaserNabil"
-            aria-label="GitHub"
-            data-social="github"
-            target="_blank"
-          >
-            <div class="filled"></div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-          </a>
-          <div class="tooltip">GitHub</div>
-        </li>
-        <li class="icon-content">
-          <a
-            href="https://linkedin.com/in/ann-naser-nabil"
-            aria-label="LinkedIn"
-            data-social="linkedin"
-            target="_blank"
-          >
-            <div class="filled"></div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-            </svg>
-          </a>
-          <div class="tooltip">LinkedIn</div>
-        </li>
-        <li class="icon-content">
-          <a
-            href="https://glyphsmith.dev/"
-            aria-label="Glyphsmith"
-            data-social="glyphsmith"
-            rel="me"
-            target="_blank"
-          >
-            <div class="filled"></div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="-42 0 210 210" fill="currentColor">
-              <path d="M0 63L84 147L63 168L42 147L42 115.5L36.75 110.25L0 147L63 210L126 147L42 63L63 42L84 63L84 94.5L89.25 99.75L126 63L63 0Z"/>
-            </svg>
-          </a>
-          <div class="tooltip">Glyphsmith</div>
-        </li>
-        <li class="icon-content">
-          <a
-            href="mailto:ann.n.nabil@gmail.com"
-            aria-label="Email"
-            data-social="email"
-          >
-            <div class="filled"></div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="currentColor">
-              <path d="M42 6H6c-2.21 0-4 1.79-4 4v28c0 2.21 1.79 4 4 4h36c2.21 0 4-1.79 4-4V10c0-2.21-1.79-4-4-4zm0 4l-18 13L6 10V6l18 13L42 6v4zm0 28H6V14l18 13 18-13v24z"/>
-            </svg>
-          </a>
-          <div class="tooltip">Gmail</div>
-        </li>
-      </ul>
-
-      <!-- Download Resume Button -->
-      <div class="flex items-center justify-center mt-8" style="gap: 50px">
-        <a
-          href="./assets/ANN NASER NABIL__RESUME.pdf"
-          download
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="download-container">
-            <label class="download-label">
-              <input type="checkbox" class="download-input" />
-              <span class="download-circle"
-                ><svg
-                  class="download-icon"
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M12 19V5m0 14-4-4m4 4 4-4"
-                  ></path>
+          <!-- Social Icons -->
+          <ul class="ln-social">
+            <li>
+              <a href="https://github.com/AnnNaserNabil" aria-label="GitHub" data-social="github" target="_blank" class="gs-stamp ln-social__a">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                 </svg>
-                <div class="download-square"></div>
-              </span>
-              <p class="download-title">Download</p>
-              <p class="download-title">Open</p>
-            </label>
+              </a>
+              <span class="ln-social__tip" aria-hidden="true">GitHub</span>
+            </li>
+            <li>
+              <a href="https://linkedin.com/in/ann-naser-nabil" aria-label="LinkedIn" data-social="linkedin" target="_blank" class="gs-stamp ln-social__a">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+              </a>
+              <span class="ln-social__tip" aria-hidden="true">LinkedIn</span>
+            </li>
+            <li>
+              <a href="https://glyphsmith.dev/" aria-label="Glyphsmith" data-social="glyphsmith" rel="me" target="_blank" class="gs-stamp ln-social__a">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 0 210 210" fill="currentColor" aria-hidden="true">
+                  <path d="M0 63L84 147L63 168L42 147L42 115.5L36.75 110.25L0 147L63 210L126 147L42 63L63 42L84 63L84 94.5L89.25 99.75L126 63L63 0Z"/>
+                </svg>
+              </a>
+              <span class="ln-social__tip" aria-hidden="true">Glyphsmith</span>
+            </li>
+            <li>
+              <a href="mailto:ann.n.nabil@gmail.com" aria-label="Email" data-social="email" class="gs-stamp ln-social__a">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+                  <path d="M42 6H6c-2.21 0-4 1.79-4 4v28c0 2.21 1.79 4 4 4h36c2.21 0 4-1.79 4-4V10c0-2.21-1.79-4-4-4zm0 4l-18 13L6 10V6l18 13L42 6v4zm0 28H6V14l18 13 18-13v24z"/>
+                </svg>
+              </a>
+              <span class="ln-social__tip" aria-hidden="true">Gmail</span>
+            </li>
+          </ul>
+
+          <!-- Download Resume Button -->
+          <a
+            href="./assets/ANN NASER NABIL__RESUME.pdf"
+            download
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gs-btn gs-btn--cold ln-resume"
+          ><i class="fas fa-arrow-down" aria-hidden="true"></i> Download</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY SECTION: a vertical conveyor, newest at top -->
+    <section id="journey" class="ln-section">
+      <div class="ln-wrap">
+        <h2 class="ln-h2">My Journey</h2>
+
+        <ol class="cv cv--col" data-conveyor aria-label="Roles and degrees, newest first">
+          <li class="cv-node is-heating" data-status="Oct 2024 - Present">
+            <span class="cv-port cv-port--in" aria-hidden="true"></span>
+            <article class="gs-plate cv-plate journey-card">
+              <div class="cv-head"><span class="gs-stamp" aria-hidden="true">KS</span><span class="gs-pill is-heating">Present</span></div>
+              <h3 class="cv-title">Automation Operation Specialist @ Khub Soja</h3>
+              <span class="cv-meta">Oct 2024 - Present | Dhaka, Bangladesh</span>
+              <p class="cv-desc">Designed and maintained 20+ automation workflows using n8n, integrating 10+ APIs and webhooks. Built Gmail automation systems, social media automation pipelines, and event-driven processes connecting multiple platforms.</p>
+            </article>
+          </li>
+
+          <li class="cv-node is-forged" data-status="Jan 2024 – July 2024">
+            <span class="cv-port cv-port--in" aria-hidden="true"></span>
+            <article class="gs-plate cv-plate journey-card">
+              <div class="cv-head"><span class="gs-stamp" aria-hidden="true">SA</span><span class="gs-pill is-forged">Completed</span></div>
+              <h3 class="cv-title">Data Science Intern @ Somikoron AI</h3>
+              <span class="cv-meta">Jan 2024 – July 2024 | Remote, NY, USA</span>
+              <p class="cv-desc">Designed NLP-based news recommendation system using spaCy and NLTK, processing 50,000+ articles. Built automated real-time data extraction pipeline with Python and SQL, covering 50+ countries, reducing manual processing time by 75%.</p>
+            </article>
+          </li>
+
+          <li class="cv-node is-heating" data-status="Nov 2024 – June 2025 Expected">
+            <span class="cv-port cv-port--in" aria-hidden="true"></span>
+            <article class="gs-plate cv-plate journey-card">
+              <div class="cv-head"><span class="gs-stamp" aria-hidden="true">MS</span><span class="gs-pill is-heating">Expected</span></div>
+              <h3 class="cv-title">Master of Science – Economics</h3>
+              <span class="cv-meta">Jahangirnagar University (Nov 2024 – June 2025 Expected)</span>
+              <p class="cv-desc">Relevant Coursework: Health Economics, Political Economy, Advanced Macroeconomics, Advanced Microeconomics</p>
+            </article>
+          </li>
+
+          <li class="cv-node is-forged" data-status="Feb 2018 – Oct 2024">
+            <span class="cv-port cv-port--in" aria-hidden="true"></span>
+            <article class="gs-plate cv-plate journey-card">
+              <div class="cv-head"><span class="gs-stamp" aria-hidden="true">BS</span><span class="gs-pill is-forged">Completed</span></div>
+              <h3 class="cv-title">Bachelor of Science – Economics</h3>
+              <span class="cv-meta">Jahangirnagar University (Feb 2018 – Oct 2024)</span>
+              <p class="cv-desc">Relevant Coursework: Econometrics, Statistical Analysis, Research Methodology</p>
+            </article>
+          </li>
+
+          <li class="cv-node is-forged" data-status="Feb 2017 – Dec 2017">
+            <span class="cv-port cv-port--in" aria-hidden="true"></span>
+            <article class="gs-plate cv-plate journey-card">
+              <div class="cv-head"><span class="gs-stamp" aria-hidden="true">PH</span><span class="gs-pill is-forged">Completed</span></div>
+              <h3 class="cv-title">Physics Studies</h3>
+              <span class="cv-meta">Shahjalal University of Science and Technology (Feb 2017 – Dec 2017)</span>
+              <p class="cv-desc">Completed Coursework: Advanced Mathematics, Classical Mechanics, Thermodynamics, Waves and Oscillations, Physics Laboratory</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TECH STACK SECTION -->
+    <section id="tech-stack" class="ln-section">
+      <div class="ln-wrap ln-stack">
+        <!-- PROGRAMMING LANGUAGES -->
+        <div class="ln-stack__row" id="languages">
+          <div class="ln-stack__label">LANGUAGES</div>
+          <ul class="ln-stack__grid reveal-section">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" width="24" height="24"><span>Python</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" width="24" height="24"><span>SQL</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" alt="" width="24" height="24" class="ln-invert"><span>Bash</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" width="24" height="24"><span>JavaScript</span></li>
+          </ul>
+        </div>
+
+        <!-- ML & AI -->
+        <div class="ln-stack__row" id="ml-ai">
+          <div class="ln-stack__label">ML &amp; AI</div>
+          <ul class="ln-stack__grid reveal-section">
+            <li><i class="fas fa-brain" aria-hidden="true"></i><span>NLP</span></li>
+            <li><i class="fas fa-chart-line" aria-hidden="true"></i><span>Predictive Modeling</span></li>
+            <li><i class="fas fa-network-wired" aria-hidden="true"></i><span>Deep Learning</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" alt="" width="24" height="24"><span>TensorFlow</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="" width="24" height="24"><span>PyTorch</span></li>
+            <li><i class="fas fa-chart-bar" aria-hidden="true"></i><span>Scikit-Learn</span></li>
+            <li><i class="fas fa-search" aria-hidden="true"></i><span>RAG</span></li>
+            <li><i class="fas fa-robot" aria-hidden="true"></i><span>Agentic AI</span></li>
+          </ul>
+        </div>
+
+        <!-- AUTOMATION -->
+        <div class="ln-stack__row" id="automation">
+          <div class="ln-stack__label">AUTOMATION</div>
+          <ul class="ln-stack__grid reveal-section">
+            <li><i class="fas fa-project-diagram" aria-hidden="true"></i><span>n8n</span></li>
+            <li><i class="fas fa-plug" aria-hidden="true"></i><span>APIs</span></li>
+            <li><i class="fas fa-link" aria-hidden="true"></i><span>Webhooks</span></li>
+            <li><i class="fas fa-cogs" aria-hidden="true"></i><span>Workflow Automation</span></li>
+            <li><i class="fas fa-bolt" aria-hidden="true"></i><span>Event-Driven Systems</span></li>
+          </ul>
+        </div>
+
+        <!-- TOOLS & TECHNOLOGIES -->
+        <div class="ln-stack__row" id="tools">
+          <div class="ln-stack__label">TOOLS</div>
+          <ul class="ln-stack__grid reveal-section">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" width="24" height="24"><span>Git</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jupyter/jupyter-original.svg" alt="" width="24" height="24"><span>JupyterLab</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" alt="" width="24" height="24" class="ln-invert"><span>Flask</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg" alt="" width="24" height="24"><span>Streamlit</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" width="24" height="24"><span>Docker</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pycharm/pycharm-original.svg" alt="" width="24" height="24"><span>PyCharm</span></li>
+            <li><img src="./assets/github-logo.png" alt="" width="24" height="24"><span>GitHub</span></li>
+          </ul>
+        </div>
+
+        <!-- DATABASES -->
+        <div class="ln-stack__row" id="database">
+          <div class="ln-stack__label">DATABASES</div>
+          <ul class="ln-stack__grid reveal-section">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" width="24" height="24"><span>PostgreSQL</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" width="24" height="24"><span>MySQL</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt="" width="24" height="24"><span>SQLite</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/duckdb/duckdb-original.svg" alt="" width="24" height="24"><span>DuckDB</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB ACTIVITY SECTION -->
+    <section id="github-activity" class="ln-section">
+      <div class="ln-wrap">
+        <div class="ln-head">
+          <h2 class="ln-h2">GitHub Activity</h2>
+          <p class="ln-intro">My latest contributions and coding activity.</p>
+        </div>
+
+        <div id="githubLive">
+          <div class="ln-stats" aria-busy="true" id="githubStats">
+            <!-- GitHub Stats Cards -->
+            <div class="gs-plate ln-stat github-stat-card">
+              <div class="ln-stat__n is-loading" id="githubRepos">—</div>
+              <div class="ln-stat__l">Public Repositories</div>
+            </div>
+            <div class="gs-plate ln-stat github-stat-card">
+              <div class="ln-stat__n is-loading" id="githubStars">—</div>
+              <div class="ln-stat__l">Total Stars</div>
+            </div>
+            <div class="gs-plate ln-stat github-stat-card">
+              <div class="ln-stat__n is-loading" id="githubFollowers">—</div>
+              <div class="ln-stat__l">Followers</div>
+            </div>
+            <div class="gs-plate ln-stat github-stat-card">
+              <div class="ln-stat__n is-loading" id="githubCommits">—</div>
+              <div class="ln-stat__l">Recent Commits</div>
+            </div>
           </div>
+
+          <!-- GitHub Activity Feed -->
+          <div class="gs-plate ln-feed">
+            <div class="ln-feed__head">
+              <h3 class="ln-h3">Recent Activity</h3>
+              <a href="https://github.com/AnnNaserNabil" target="_blank" class="gs-link">
+                View Profile <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div id="githubActivity" class="ln-feed__list" aria-busy="true">
+              <p class="ln-feed__loading"><span class="gs-heat is-heating" aria-hidden="true"></span> Loading activity...</p>
+            </div>
+          </div>
+
+          <!-- Top Languages -->
+          <div class="ln-langs" id="githubLanguagesWrap" hidden>
+            <h3 class="ln-h3">Most Used Languages</h3>
+            <div class="ln-langs__grid" id="githubLanguages">
+              <!-- Language cards will be loaded here -->
+            </div>
+          </div>
+        </div>
+
+        <p class="ln-unavailable" id="githubUnavailable" hidden>
+          <span class="gs-heat is-cold" aria-hidden="true"></span>
+          Live GitHub stats are unavailable right now.
+          <a class="gs-link" href="https://github.com/AnnNaserNabil" target="_blank">See github.com/AnnNaserNabil</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- BLOG BUTTON SECTION -->
+    <section id="blog" class="ln-section">
+      <div class="ln-wrap ln-blog">
+        <h2 class="ln-h2">Latest Blog Posts</h2>
+        <p class="ln-intro">Thoughts, tutorials, and insights from my journey in tech.</p>
+        <div class="ln-blog__row">
+          <a href="https://nabil.iam.bd/blog/" target="_blank" class="gs-btn gs-btn--hot">
+            <i class="fas fa-blog" aria-hidden="true"></i>
+            Visit My Blog
+            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+          </a>
+          <p class="ln-blog__tip">
+            <i class="fas fa-lightbulb" aria-hidden="true"></i>
+            Automation, DevOps, and productivity insights
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS + UPCOMING: one conveyor line across both sections -->
+    <div class="cv-run" data-conveyor-run>
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="ln-section">
+      <div class="ln-wrap">
+        <div class="ln-head">
+          <h2 class="ln-h2">Projects</h2>
+          <p class="ln-intro">Some of the things I've built.</p>
+        </div>
+
+        <ol class="cv cv--grid" data-conveyor aria-label="Shipped projects">
+          <!-- KOKORO -->
+          <li class="cv-node is-forged project-card" data-status="Shipped">
+            <span class="cv-port cv-port--in" aria-hidden="true"></span>
+            <span class="cv-port cv-port--out" aria-hidden="true"></span>
+            <article class="gs-plate cv-plate">
+              <div class="cv-head"><span class="gs-stamp" aria-hidden="true"><i class="fas fa-robot"></i></span><span class="gs-pill is-forged">Shipped</span></div>
+              <h3 class="cv-title">KOKORO — AI Companion System</h3>
+              <p class="cv-desc">
+                A production-ready CLI AI assistant with long-term memory using Python, DuckDB, and vector embeddings. Features hybrid RAG memory system combining vector search and keyword retrieval for contextual conversation recall.
+              </p>
+              <ul class="cv-chips" aria-label="Stack"><li>Python</li><li>DuckDB</li><li>RAG</li><li>Multi-LLM</li></ul>
+              <a href="https://github.com/AnnNaserNabil/KOKORO" target="_blank" class="gs-btn gs-btn--cold cv-btn"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+            </article>
+          </li>
+
+          <!-- World Builder Engine -->
+          <li class="cv-node is-forged project-card" data-status="Shipped">
+            <span class="cv-port cv-port--in" aria-hidden="true"></span>
+            <span class="cv-port cv-port--out" aria-hidden="true"></span>
+            <article class="gs-plate cv-plate">
+              <div class="cv-head"><span class="gs-stamp" aria-hidden="true"><i class="fas fa-globe"></i></span><span class="gs-pill is-forged">Shipped</span></div>
+              <h3 class="cv-title">World Builder Engine</h3>
+              <p class="cv-desc">
+                An autonomous multi-agent system that generates complete fantasy worlds including maps, characters, factions, and economic systems. Features 5 specialized AI agents and interactive web platform with D3.js visualizations.
+              </p>
+              <ul class="cv-chips" aria-label="Stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>D3.js</li></ul>
+              <a href="https://github.com/AnnNaserNabil/World-Builder-Engine" target="_blank" class="gs-btn gs-btn--cold cv-btn"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+            </article>
+          </li>
+
+          <!-- ML Model Visualizer -->
+          <li class="cv-node is-forged project-card" data-status="Shipped">
+            <span class="cv-port cv-port--in" aria-hidden="true"></span>
+            <span class="cv-port cv-port--out" aria-hidden="true"></span>
+            <article class="gs-plate cv-plate">
+              <div class="cv-head"><span class="gs-stamp" aria-hidden="true"><i class="fas fa-brain"></i></span><span class="gs-pill is-forged">Shipped</span></div>
+              <h3 class="cv-title">ML Model Visualizer</h3>
+              <p class="cv-desc">
+                A web platform for visualizing machine learning model architectures with interactive graph-based exploration. Features FastAPI backend, React frontend with D3.js and React Flow visualizations, and async processing with Celery.
+              </p>
+              <ul class="cv-chips" aria-label="Stack"><li>React</li><li>FastAPI</li><li>D3.js</li><li>React Flow</li><li>Docker</li></ul>
+              <a href="https://github.com/AnnNaserNabil/ML-Model-Visualizer" target="_blank" class="gs-btn gs-btn--cold cv-btn"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+            </article>
+          </li>
+
+          <!-- NLP News Recommendation -->
+          <li class="cv-node is-forged project-card" data-status="Shipped">
+            <span class="cv-port cv-port--in" aria-hidden="true"></span>
+            <span class="cv-port cv-port--out" aria-hidden="true"></span>
+            <article class="gs-plate cv-plate">
+              <div class="cv-head"><span class="gs-stamp" aria-hidden="true"><i class="fas fa-newspaper"></i></span><span class="gs-pill is-forged">Shipped</span></div>
+              <h3 class="cv-title">NLP News Recommendation System</h3>
+              <p class="cv-desc">
+                An NLP-based news recommendation system using spaCy and NLTK, processing 50,000+ articles. Features automated real-time data extraction pipeline with Python and SQL, covering 50+ countries with AI-driven recommendations.
+              </p>
+              <ul class="cv-chips" aria-label="Stack"><li>Python</li><li>spaCy</li><li>NLTK</li><li>SQL</li><li>FastAPI</li></ul>
+              <a href="https://github.com/AnnNaserNabil/NLP-News-Recommender" target="_blank" class="gs-btn gs-btn--cold cv-btn"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- UPCOMING PROJECTS SECTION -->
+    <section id="upcoming-projects" class="ln-section">
+      <div class="ln-wrap">
+        <div class="ln-head">
+          <h2 class="ln-h2">Upcoming Projects</h2>
+          <p class="ln-intro">Some exciting ideas I'm currently working on.</p>
+        </div>
+
+        <ol class="cv cv--grid" data-conveyor aria-label="Upcoming projects">
+          <!-- Multi-Agent Software Production Orchestrator -->
+          <li class="cv-node is-heating upcoming-card" data-status="In Development">
+            <span class="cv-port cv-port--in" aria-hidden="true"></span>
+            <span class="cv-port cv-port--out" aria-hidden="true"></span>
+            <article class="gs-plate cv-plate">
+              <div class="cv-head"><span class="gs-stamp" aria-hidden="true"><i class="fas fa-robot"></i></span><span class="gs-pill is-heating">In Development</span></div>
+              <h3 class="cv-title">Multi-Agent Orchestrator</h3>
+              <p class="cv-desc">A production orchestrator using Kilo, OpenCode, and Qwen Code to build scalable automation products for social media and marketing automation.</p>
+              <ul class="cv-chips" aria-label="Stack"><li>AI Agents</li><li>Kilo</li><li>OpenCode</li><li>Qwen Code</li></ul>
+            </article>
+          </li>
+
+          <!-- Social Media & Marketing Automation SaaS -->
+          <li class="cv-node is-cold upcoming-card" data-status="Planning Phase">
+            <span class="cv-port cv-port--in" aria-hidden="true"></span>
+            <span class="cv-port cv-port--out" aria-hidden="true"></span>
+            <article class="gs-plate cv-plate">
+              <div class="cv-head"><span class="gs-stamp" aria-hidden="true"><i class="fas fa-bullhorn"></i></span><span class="gs-pill is-cold">Planning Phase</span></div>
+              <h3 class="cv-title">Marketing Automation SaaS</h3>
+              <p class="cv-desc">A comprehensive SaaS platform for social media and marketing automation with AI-powered content creation, scheduling, analytics, and multi-channel campaign management.</p>
+              <ul class="cv-chips" aria-label="Stack"><li>SaaS</li><li>Social Media</li><li>Marketing</li><li>Analytics</li><li>AI Content</li></ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+    </div>
+
+    <!-- CONTACT FORM SECTION -->
+    <section id="contact-form" class="ln-section">
+      <div class="ln-wrap">
+        <div class="ln-head">
+          <h2 class="ln-h2">Get In Touch</h2>
+          <p class="ln-intro">Let's discuss your next project or just say hello!</p>
+        </div>
+
+        <div class="ln-contact">
+          <!-- Contact Info -->
+          <div class="ln-contact__info">
+            <div class="gs-plate ln-contact__intro">
+              <h3 class="ln-h3">Let's Connect</h3>
+              <p>I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology and development.</p>
+            </div>
+            <div class="gs-plate ln-fact">
+              <span class="gs-stamp" aria-hidden="true"><i class="fas fa-envelope"></i></span>
+              <div><p class="ln-fact__l">Email</p><p class="ln-fact__v">ann.n.nabil@gmail.com</p></div>
+            </div>
+            <div class="gs-plate ln-fact">
+              <span class="gs-stamp" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
+              <div><p class="ln-fact__l">Location</p><p class="ln-fact__v">Dhaka, Bangladesh</p></div>
+            </div>
+            <div class="gs-plate ln-fact">
+              <span class="gs-stamp" aria-hidden="true"><i class="fas fa-clock"></i></span>
+              <div><p class="ln-fact__l">Response Time</p><p class="ln-fact__v">Within 24 hours</p></div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="gs-plate ln-form">
+            <form id="contactForm" class="contact-form">
+              <div class="ln-form__pair">
+                <div class="ln-field">
+                  <label for="firstName">First Name <span class="ln-req" aria-hidden="true">*</span></label>
+                  <input type="text" id="firstName" name="firstName" required autocomplete="given-name" placeholder="John">
+                </div>
+                <div class="ln-field">
+                  <label for="lastName">Last Name <span class="ln-req" aria-hidden="true">*</span></label>
+                  <input type="text" id="lastName" name="lastName" required autocomplete="family-name" placeholder="Doe">
+                </div>
+              </div>
+
+              <div class="ln-field">
+                <label for="email">Email <span class="ln-req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="john.doe@example.com">
+              </div>
+
+              <div class="ln-field">
+                <label for="subject">Subject <span class="ln-req" aria-hidden="true">*</span></label>
+                <select id="subject" name="subject" required>
+                  <option value="">Select a subject</option>
+                  <option value="project-inquiry">Project Inquiry</option>
+                  <option value="job-opportunity">Job Opportunity</option>
+                  <option value="collaboration">Collaboration</option>
+                  <option value="general">General Message</option>
+                </select>
+              </div>
+
+              <div class="ln-field">
+                <label for="message">Message <span class="ln-req" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project or how I can help you..."></textarea>
+                <p class="ln-field__tip">
+                  💡 Tip: Write a meaningful message with at least 3 words and 10 characters. Avoid random characters or excessive repetition.
+                </p>
+              </div>
+
+              <input type="hidden" name="_subject" value="New message from Ann Naser Nabil Portfolio!" />
+              <input type="hidden" name="site" value="Ann Naser Nabil Portfolio" />
+
+              <button type="submit" id="submitBtn" class="gs-btn gs-btn--hot ln-form__submit">
+                <span id="submitText">Send Message</span>
+                <span id="submitLoading" class="hidden">
+                  <i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Sending...
+                </span>
+              </button>
+            </form>
+
+            <!-- Success/Error Messages -->
+            <div id="formMessage" class="ln-msg hidden" role="status" aria-live="polite">
+              <p id="messageText"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="ln-section ln-band">
+      <div class="ln-wrap ln-band__in">
+        <!-- Subtitle -->
+        <p class="ln-intro">Let's connect and build something amazing!</p>
+
+        <!-- Email Link -->
+        <a href="mailto:ann.n.nabil@gmail.com" class="ln-band__mail">
+          <h2 class="ln-band__h2">ann.n.nabil@gmail.com</h2>
         </a>
-        
 
-      </div>
-    </div>
-  </div>
-</section>
-<!-- JOURNEY SECTION -->
-<section id="journey" class="bg-black text-white py-20 px-6">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-4xl font-bold mb-16 text-center text-[#1DCD9F]">My Journey</h2>
-
-    <div class="relative">
-      <!-- Vertical Line -->
-      <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-[#1DCD9F]"></div>
-
-      <!-- Timeline Card 1 - Right -->
-      <div class="relative mb-16 md:mb-24 md:flex justify-end">
-        <div class="hidden md:block absolute w-4 h-4 bg-[#1DCD9F] rounded-full left-1/2 transform -translate-x-1/2 top-4 z-10"></div>
-        <div class="md:w-1/2"></div>
-        <div class="md:w-1/2 md:pl-10">
-          <div class="bg-[#111] p-6 rounded-2xl border border-[#1DCD9F] shadow-lg journey-card">
-            <h3 class="text-xl font-semibold text-[#1DCD9F]">Automation Operation Specialist @ Khub Soja</h3>
-            <span class="text-sm text-gray-400">Oct 2024 - Present | Dhaka, Bangladesh</span>
-            <p class="mt-2 text-gray-300">Designed and maintained 20+ automation workflows using n8n, integrating 10+ APIs and webhooks. Built Gmail automation systems, social media automation pipelines, and event-driven processes connecting multiple platforms.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Timeline Card 2 - Left -->
-      <div class="relative mb-16 md:mb-24 md:flex justify-start">
-        <div class="hidden md:block absolute w-4 h-4 bg-[#1DCD9F] rounded-full left-1/2 transform -translate-x-1/2 top-4 z-10"></div>
-        <div class="md:w-1/2 md:pr-10">
-          <div class="bg-[#111] p-6 rounded-2xl border border-[#1DCD9F] shadow-lg journey-card">
-            <h3 class="text-xl font-semibold text-[#1DCD9F]">Data Science Intern @ Somikoron AI</h3>
-            <span class="text-sm text-gray-400">Jan 2024 – July 2024 | Remote, NY, USA</span>
-            <p class="mt-2 text-gray-300">Designed NLP-based news recommendation system using spaCy and NLTK, processing 50,000+ articles. Built automated real-time data extraction pipeline with Python and SQL, covering 50+ countries, reducing manual processing time by 75%.</p>
-          </div>
-        </div>
-        <div class="md:w-1/2"></div>
-      </div>
-
-      <!-- Timeline Card 3 - Right -->
-      <div class="relative mb-16 md:mb-24 md:flex justify-end">
-        <div class="hidden md:block absolute w-4 h-4 bg-[#1DCD9F] rounded-full left-1/2 transform -translate-x-1/2 top-4 z-10"></div>
-        <div class="md:w-1/2"></div>
-        <div class="md:w-1/2 md:pl-10">
-          <div class="bg-[#111] p-6 rounded-2xl border border-[#1DCD9F] shadow-lg journey-card">
-            <h3 class="text-xl font-semibold text-[#1DCD9F]">Master of Science – Economics</h3>
-            <span class="text-sm text-gray-400">Jahangirnagar University (Nov 2024 – June 2025 Expected)</span>
-            <p class="mt-2 text-gray-300">Relevant Coursework: Health Economics, Political Economy, Advanced Macroeconomics, Advanced Microeconomics</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Timeline Card 4 - Left -->
-      <div class="relative mb-16 md:mb-24 md:flex justify-start">
-        <div class="hidden md:block absolute w-4 h-4 bg-[#1DCD9F] rounded-full left-1/2 transform -translate-x-1/2 top-4 z-10"></div>
-        <div class="md:w-1/2 md:pr-10">
-          <div class="bg-[#111] p-6 rounded-2xl border border-[#1DCD9F] shadow-lg journey-card">
-            <h3 class="text-xl font-semibold text-[#1DCD9F]">Bachelor of Science – Economics</h3>
-            <span class="text-sm text-gray-400">Jahangirnagar University (Feb 2018 – Oct 2024)</span>
-            <p class="mt-2 text-gray-300">Relevant Coursework: Econometrics, Statistical Analysis, Research Methodology</p>
-          </div>
-        </div>
-        <div class="md:w-1/2"></div>
-      </div>
-
-      <!-- Timeline Card 5 - Right -->
-      <div class="relative mb-16 md:mb-24 md:flex justify-end">
-        <div class="hidden md:block absolute w-4 h-4 bg-[#1DCD9F] rounded-full left-1/2 transform -translate-x-1/2 top-4 z-10"></div>
-        <div class="md:w-1/2"></div>
-        <div class="md:w-1/2 md:pl-10">
-          <div class="bg-[#111] p-6 rounded-2xl border border-[#1DCD9F] shadow-lg journey-card">
-            <h3 class="text-xl font-semibold text-[#1DCD9F]">Physics Studies</h3>
-            <span class="text-sm text-gray-400">Shahjalal University of Science and Technology (Feb 2017 – Dec 2017)</span>
-            <p class="mt-2 text-gray-300">Completed Coursework: Advanced Mathematics, Classical Mechanics, Thermodynamics, Waves and Oscillations, Physics Laboratory</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TECH STACK SECTION -->
-<section id="tech-stack" class="bg-black text-white py-20 px-6 relative overflow-hidden">
-  <div class="max-w-7xl mx-auto flex flex-col gap-20">
-    <!-- PROGRAMMING LANGUAGES -->
-    <div class="flex md:flex-row flex-col gap-8 items-start" id="languages">
-      <!-- Label -->
-      <div class="w-full md:w-1/5 text-gray-400 text-lg font-bold sticky top-18">
-        <div class="category-label cursor-pointer hover:text-white transition" onclick="document.querySelector('#languages').scrollIntoView({behavior: 'smooth'})">LANGUAGES</div>
-      </div>
-
-      <!-- Tech Grid -->
-      <div class="w-full md:w-4/5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 reveal-section">
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="w-6 h-6"><span class="text-lg">Python</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="w-6 h-6"><span class="text-lg">SQL</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" class="w-6 h-6"><span class="text-lg">Bash</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="w-6 h-6"><span class="text-lg">JavaScript</span></div>
-      </div>
-    </div>
-
-    <!-- ML & AI -->
-    <div class="flex md:flex-row flex-col gap-8 items-start" id="ml-ai">
-      <div class="w-full md:w-1/5 text-gray-400 text-lg font-bold sticky top-18">
-        <div class="category-label cursor-pointer hover:text-white transition" onclick="document.querySelector('#ml-ai').scrollIntoView({behavior: 'smooth'})">ML & AI</div>
-      </div>
-      <div class="w-full md:w-4/5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 reveal-section">
-        <div class="flex items-center gap-2"><i class="fas fa-brain text-blue-400 text-lg w-6"></i><span class="text-lg">NLP</span></div>
-        <div class="flex items-center gap-2"><i class="fas fa-chart-line text-green-400 text-lg w-6"></i><span class="text-lg">Predictive Modeling</span></div>
-        <div class="flex items-center gap-2"><i class="fas fa-network-wired text-purple-400 text-lg w-6"></i><span class="text-lg">Deep Learning</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" class="w-6 h-6"><span class="text-lg">TensorFlow</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" class="w-6 h-6"><span class="text-lg">PyTorch</span></div>
-        <div class="flex items-center gap-2"><i class="fas fa-chart-bar text-orange-400 text-lg w-6"></i><span class="text-lg">Scikit-Learn</span></div>
-        <div class="flex items-center gap-2"><i class="fas fa-search text-yellow-400 text-lg w-6"></i><span class="text-lg">RAG</span></div>
-        <div class="flex items-center gap-2"><i class="fas fa-robot text-cyan-400 text-lg w-6"></i><span class="text-lg">Agentic AI</span></div>
-      </div>
-    </div>
-
-    <!-- AUTOMATION -->
-    <div class="flex md:flex-row flex-col gap-8 items-start" id="automation">
-      <div class="w-full md:w-1/5 text-gray-400 text-lg font-bold sticky top-18">
-        <div class="category-label cursor-pointer hover:text-white transition" onclick="document.querySelector('#automation').scrollIntoView({behavior: 'smooth'})">AUTOMATION</div>
-      </div>
-      <div class="w-full md:w-4/5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 reveal-section">
-        <div class="flex items-center gap-2"><i class="fas fa-project-diagram text-purple-400 text-lg w-6"></i><span class="text-lg">n8n</span></div>
-        <div class="flex items-center gap-2"><i class="fas fa-plug text-blue-400 text-lg w-6"></i><span class="text-lg">APIs</span></div>
-        <div class="flex items-center gap-2"><i class="fas fa-link text-green-400 text-lg w-6"></i><span class="text-lg">Webhooks</span></div>
-        <div class="flex items-center gap-2"><i class="fas fa-cogs text-orange-400 text-lg w-6"></i><span class="text-lg">Workflow Automation</span></div>
-        <div class="flex items-center gap-2"><i class="fas fa-bolt text-yellow-400 text-lg w-6"></i><span class="text-lg">Event-Driven Systems</span></div>
-      </div>
-    </div>
-
-    <!-- TOOLS & TECHNOLOGIES -->
-    <div class="flex md:flex-row flex-col gap-8 items-start" id="tools">
-      <div class="w-full md:w-1/5 text-gray-400 text-lg font-bold sticky top-18">
-        <div class="category-label cursor-pointer hover:text-white transition" onclick="document.querySelector('#tools').scrollIntoView({behavior: 'smooth'})">TOOLS</div>
-      </div>
-      <div class="w-full md:w-4/5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 reveal-section">
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="w-6 h-6"><span class="text-lg">Git</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jupyter/jupyter-original.svg" class="w-6 h-6"><span class="text-lg">JupyterLab</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" class="w-6 h-6"><span class="text-lg">Flask</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg" class="w-6 h-6"><span class="text-lg">Streamlit</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" class="w-6 h-6"><span class="text-lg">Docker</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pycharm/pycharm-original.svg" class="w-6 h-6"><span class="text-lg">PyCharm</span></div>
-        <div class="flex items-center gap-2"><img src="./assets/github-logo.png" class="w-6 h-6"><span class="text-lg">GitHub</span></div>
-      </div>
-    </div>
-
-    <!-- DATABASES -->
-    <div class="flex md:flex-row flex-col gap-8 items-start" id="database">
-      <div class="w-full md:w-1/5 text-gray-400 text-lg font-bold sticky top-18">
-        <div class="category-label cursor-pointer hover:text-white transition" onclick="document.querySelector('#database').scrollIntoView({behavior: 'smooth'})">DATABASES</div>
-      </div>
-      <div class="w-full md:w-4/5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 reveal-section">
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" class="w-6 h-6"><span class="text-lg">PostgreSQL</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="w-6 h-6"><span class="text-lg">MySQL</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" class="w-6 h-6"><span class="text-lg">SQLite</span></div>
-        <div class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/duckdb/duckdb-original.svg" class="w-6 h-6"><span class="text-lg">DuckDB</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GITHUB ACTIVITY SECTION -->
-<section id="github-activity" class="bg-[#0f0f0f] text-white py-20 px-6">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4">GitHub Activity</h2>
-      <p class="text-gray-400 text-lg">My latest contributions and coding activity.</p>
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-      <!-- GitHub Stats Cards -->
-      <div class="github-stat-card bg-[#111] p-6 rounded-2xl text-center border border-gray-800 hover:border-[#1DCD9F] transition-all duration-300">
-        <div class="text-3xl font-bold text-[#1DCD9F] mb-2" id="githubRepos">-</div>
-        <div class="text-gray-400">Public Repositories</div>
-      </div>
-      
-      <div class="github-stat-card bg-[#111] p-6 rounded-2xl text-center border border-gray-800 hover:border-[#1DCD9F] transition-all duration-300">
-        <div class="text-3xl font-bold text-[#1DCD9F] mb-2" id="githubStars">-</div>
-        <div class="text-gray-400">Total Stars</div>
-      </div>
-      
-      <div class="github-stat-card bg-[#111] p-6 rounded-2xl text-center border border-gray-800 hover:border-[#1DCD9F] transition-all duration-300">
-        <div class="text-3xl font-bold text-[#1DCD9F] mb-2" id="githubFollowers">-</div>
-        <div class="text-gray-400">Followers</div>
-      </div>
-      
-      <div class="github-stat-card bg-[#111] p-6 rounded-2xl text-center border border-gray-800 hover:border-[#1DCD9F] transition-all duration-300">
-        <div class="text-3xl font-bold text-[#1DCD9F] mb-2" id="githubCommits">-</div>
-        <div class="text-gray-400">Recent Commits</div>
-      </div>
-    </div>
-
-    <!-- GitHub Activity Feed -->
-    <div class="bg-[#111] rounded-2xl p-6 border border-gray-800">
-      <div class="flex items-center justify-between mb-6">
-        <h3 class="text-xl font-semibold text-[#1DCD9F]">Recent Activity</h3>
-        <a href="https://github.com/AnnNaserNabil" target="_blank" class="text-[#1DCD9F] hover:text-[#17b890] transition-colors">
-          View Profile <i class="fas fa-external-link-alt ml-1"></i>
+        <a href="https://github.com/AnnNaserNabil" target="_blank" class="gs-btn gs-btn--cold ln-star">
+          <svg class="ln-star__gh" viewBox="0 0 438.549 438.549" aria-hidden="true">
+            <path
+              d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z"
+            ></path>
+          </svg>
+          <span>Star on GitHub</span>
+          <svg class="ln-star__s" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+            <path clip-rule="evenodd" fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"></path>
+          </svg>
+          <span class="ln-star__n">8</span>
         </a>
       </div>
-      
-      <div id="githubActivity" class="space-y-4">
-        <!-- Activity items will be loaded here -->
-        <div class="flex items-center justify-center py-8">
-          <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-[#1DCD9F]"></div>
-          <span class="ml-3 text-gray-400">Loading activity...</span>
-        </div>
-      </div>
-    </div>
+    </section>
+    </main>
 
-    <!-- Top Languages -->
-    <div class="mt-12">
-      <h3 class="text-xl font-semibold text-[#1DCD9F] mb-6 text-center">Most Used Languages</h3>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="githubLanguages">
-        <!-- Language cards will be loaded here -->
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BLOG BUTTON SECTION -->
-<section id="blog" class="bg-black text-white py-20 px-6">
-  <div class="max-w-4xl mx-auto text-center">
-    <h2 class="text-4xl font-bold mb-6">Latest Blog Posts</h2>
-    <p class="text-gray-400 text-lg mb-8">Thoughts, tutorials, and insights from my journey in tech.</p>
-    
-    <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
-      <a href="https://nabil.iam.bd/blog/" target="_blank" 
-         class="inline-flex items-center bg-[#1DCD9F] text-white px-8 py-4 rounded-lg font-semibold hover:bg-[#17b890] transition-all duration-300 transform hover:scale-105 text-lg">
-        <i class="fas fa-blog mr-3"></i>
-        Visit My Blog
-        <i class="fas fa-external-link-alt ml-3"></i>
-      </a>
-      
-      <div class="text-gray-400 text-sm">
-        <i class="fas fa-lightbulb mr-2"></i>
-        Automation, DevOps, and productivity insights
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- UPCOMING PROJECTS SECTION -->
-
-<!-- PROJECTS SECTION -->
-<section id="projects" class="relative bg-black text-white py-20 px-6 overflow-hidden">
-
-  <!-- ACTUAL PROJECT CONTENT -->
-  <div class="relative z-10">
-    <div class="max-w-6xl mx-auto text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4">Projects</h2>
-      <p class="text-gray-300 text-lg">Some of the things I've built.</p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto">
-
-      <!-- SINGLE PROJECT CARD: KOKORO -->
-      <div class="project-card bg-white text-black shadow-xl rounded-2xl overflow-hidden transform hover:scale-[1.02] transition-all duration-300">
-        <div class="w-full h-60 bg-gradient-to-br from-[#1DCD9F] to-[#0d6efd] flex items-center justify-center">
-          <i class="fas fa-robot text-8xl text-white"></i>
-        </div>
-        <div class="p-6">
-          <h3 class="text-2xl font-semibold mb-2">KOKORO — AI Companion System</h3>
-          <p class="text-gray-700 mb-4">
-            A production-ready CLI AI assistant with long-term memory using Python, DuckDB, and vector embeddings. Features hybrid RAG memory system combining vector search and keyword retrieval for contextual conversation recall.
-          </p>
-
-          <!-- Tech Stack Badges -->
-          <div class="flex flex-wrap gap-3 mb-4">
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="w-4 h-4" />
-              Python
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/duckdb/duckdb-original.svg" alt="DuckDB" class="w-4 h-4" />
-              DuckDB
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <span class="text-xs">RAG</span>
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/openai/openai-original.svg" alt="OpenAI" class="w-4 h-4" />
-              Multi-LLM
-            </span>
-          </div>
-
-          <!-- Project Links -->
-          <div class="flex gap-4">
-            <a href="https://github.com/AnnNaserNabil/KOKORO" target="_blank"
-              class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition-all text-sm">
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-      <!-- /SINGLE PROJECT CARD -->
-
-      <!-- SINGLE PROJECT CARD: World Builder Engine -->
-      <div class="project-card bg-white text-black shadow-xl rounded-2xl overflow-hidden transform hover:scale-[1.02] transition-all duration-300">
-        <div class="w-full h-60 bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center">
-          <i class="fas fa-globe text-8xl text-white"></i>
-        </div>
-        <div class="p-6">
-          <h3 class="text-2xl font-semibold mb-2">World Builder Engine</h3>
-          <p class="text-gray-700 mb-4">
-            An autonomous multi-agent system that generates complete fantasy worlds including maps, characters, factions, and economic systems. Features 5 specialized AI agents and interactive web platform with D3.js visualizations.
-          </p>
-
-          <!-- Tech Stack Badges -->
-          <div class="flex flex-wrap gap-3 mb-4">
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="w-4 h-4" />
-              React
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" class="w-4 h-4" />
-              TypeScript
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vite/vite-original.svg" alt="Vite" class="w-4 h-4" />
-              Vite
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/d3js/d3js-original.svg" alt="D3.js" class="w-4 h-4" />
-              D3.js
-            </span>
-          </div>
-
-          <!-- Project Links -->
-          <div class="flex gap-4">
-            <a href="https://github.com/AnnNaserNabil/World-Builder-Engine" target="_blank"
-              class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition-all text-sm">
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-      <!-- /SINGLE PROJECT CARD -->
-
-      <!-- SINGLE PROJECT CARD: ML Model Visualizer -->
-      <div class="project-card bg-white text-black shadow-xl rounded-2xl overflow-hidden transform hover:scale-[1.02] transition-all duration-300">
-        <div class="w-full h-60 bg-gradient-to-br from-orange-500 to-pink-600 flex items-center justify-center">
-          <i class="fas fa-brain text-8xl text-white"></i>
-        </div>
-        <div class="p-6">
-          <h3 class="text-2xl font-semibold mb-2">ML Model Visualizer</h3>
-          <p class="text-gray-700 mb-4">
-            A web platform for visualizing machine learning model architectures with interactive graph-based exploration. Features FastAPI backend, React frontend with D3.js and React Flow visualizations, and async processing with Celery.
-          </p>
-
-          <!-- Tech Stack Badges -->
-          <div class="flex flex-wrap gap-3 mb-4">
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="w-4 h-4" />
-              React
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI" class="w-4 h-4" />
-              FastAPI
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/d3js/d3js-original.svg" alt="D3.js" class="w-4 h-4" />
-              D3.js
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/reactflow/reactflow-original.svg" alt="React Flow" class="w-4 h-4" />
-              React Flow
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" class="w-4 h-4" />
-              Docker
-            </span>
-          </div>
-
-          <!-- Project Links -->
-          <div class="flex gap-4">
-            <a href="https://github.com/AnnNaserNabil/ML-Model-Visualizer" target="_blank"
-              class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition-all text-sm">
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-      <!-- /SINGLE PROJECT CARD -->
-
-      <!-- SINGLE PROJECT CARD: NLP News Recommendation -->
-      <div class="project-card bg-white text-black shadow-xl rounded-2xl overflow-hidden transform hover:scale-[1.02] transition-all duration-300">
-        <div class="w-full h-60 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
-          <i class="fas fa-newspaper text-8xl text-white"></i>
-        </div>
-        <div class="p-6">
-          <h3 class="text-2xl font-semibold mb-2">NLP News Recommendation System</h3>
-          <p class="text-gray-700 mb-4">
-            An NLP-based news recommendation system using spaCy and NLTK, processing 50,000+ articles. Features automated real-time data extraction pipeline with Python and SQL, covering 50+ countries with AI-driven recommendations.
-          </p>
-
-          <!-- Tech Stack Badges -->
-          <div class="flex flex-wrap gap-3 mb-4">
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="w-4 h-4" />
-              Python
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <span class="text-xs">spaCy</span>
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <span class="text-xs">NLTK</span>
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sql/sql-original.svg" alt="SQL" class="w-4 h-4" />
-              SQL
-            </span>
-            <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 text-xs rounded cursor-pointer">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI" class="w-4 h-4" />
-              FastAPI
-            </span>
-          </div>
-
-          <!-- Project Links -->
-          <div class="flex gap-4">
-            <a href="https://github.com/AnnNaserNabil/NLP-News-Recommender" target="_blank"
-              class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition-all text-sm">
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-      <!-- /SINGLE PROJECT CARD -->
-
-    </div>
-  </div>
-</section>
-
-<!-- UPCOMING PROJECTS SECTION -->
-<section id="upcoming-projects" class="relative bg-[#0f0f0f] text-white py-20 px-6">
-  <div class="max-w-6xl mx-auto text-center mb-12">
-    <h2 class="text-4xl font-bold mb-4">Upcoming Projects</h2>
-    <p class="text-gray-400 text-lg">Some exciting ideas I'm currently working on.</p>
-  </div>
-
-  <div class="grid md:grid-cols-1 lg:grid-cols-2 gap-10 max-w-4xl mx-auto">
-    <!-- CARD: Multi-Agent Software Production Orchestrator -->
-    <div class="upcoming-card bg-gradient-to-br from-purple-600 to-blue-600 text-white rounded-xl shadow-lg p-6 border-2 border-[#1DCD9F]">
-      <div class="flex items-center mb-3">
-        <i class="fas fa-robot text-2xl mr-2"></i>
-        <h3 class="text-xl font-semibold">Multi-Agent Orchestrator</h3>
-      </div>
-      <p class="text-white text-lg mb-4">A production orchestrator using Kilo, OpenCode, and Qwen Code to build scalable automation products for social media and marketing automation.</p>
-      <div class="flex flex-wrap gap-2 mb-4">
-        <span class="inline-block bg-white/20 backdrop-blur text-white px-2 py-1 rounded text-xs font-semibold">AI Agents</span>
-        <span class="inline-block bg-white/20 backdrop-blur text-white px-2 py-1 rounded text-xs font-semibold">Kilo</span>
-        <span class="inline-block bg-white/20 backdrop-blur text-white px-2 py-1 rounded text-xs font-semibold">OpenCode</span>
-        <span class="inline-block bg-white/20 backdrop-blur text-white px-2 py-1 rounded text-xs font-semibold">Qwen Code</span>
-      </div>
-      <span class="inline-block bg-[#1DCD9F] text-white px-3 py-1 rounded text-xs font-semibold">In Development</span>
-    </div>
-
-    <!-- CARD: Social Media & Marketing Automation SaaS -->
-    <div class="upcoming-card bg-gradient-to-br from-pink-500 to-orange-500 text-white rounded-xl shadow-lg p-6 border-2 border-[#ff6b6b]">
-      <div class="flex items-center mb-3">
-        <i class="fas fa-bullhorn text-2xl mr-2"></i>
-        <h3 class="text-xl font-semibold">Marketing Automation SaaS</h3>
-      </div>
-      <p class="text-white text-lg mb-4">A comprehensive SaaS platform for social media and marketing automation with AI-powered content creation, scheduling, analytics, and multi-channel campaign management.</p>
-      <div class="flex flex-wrap gap-2 mb-4">
-        <span class="inline-block bg-white/20 backdrop-blur text-white px-2 py-1 rounded text-xs font-semibold">SaaS</span>
-        <span class="inline-block bg-white/20 backdrop-blur text-white px-2 py-1 rounded text-xs font-semibold">Social Media</span>
-        <span class="inline-block bg-white/20 backdrop-blur text-white px-2 py-1 rounded text-xs font-semibold">Marketing</span>
-        <span class="inline-block bg-white/20 backdrop-blur text-white px-2 py-1 rounded text-xs font-semibold">Analytics</span>
-        <span class="inline-block bg-white/20 backdrop-blur text-white px-2 py-1 rounded text-xs font-semibold">AI Content</span>
-      </div>
-      <span class="inline-block bg-[#ff6b6b] text-white px-3 py-1 rounded text-xs font-semibold">Planning Phase</span>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT FORM SECTION -->
-<section id="contact-form" class="bg-[#0f0f0f] text-white py-20 px-6">
-  <div class="max-w-4xl mx-auto">
-    <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4">Get In Touch</h2>
-      <p class="text-gray-400 text-lg">Let's discuss your next project or just say hello!</p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-10">
-      <!-- Contact Info -->
-      <div class="space-y-6">
-        <div>
-          <h3 class="text-2xl font-semibold mb-4 text-[#1DCD9F]">Let's Connect</h3>
-          <p class="text-gray-300 mb-6">I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology and development.</p>
-        </div>
-        
-        <div class="space-y-4">
-          <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 bg-[#1DCD9F] rounded-full flex items-center justify-center">
-              <i class="fas fa-envelope text-white"></i>
-            </div>
-            <div>
-              <p class="text-sm text-gray-400">Email</p>
-              <p class="text-white">ann.n.nabil@gmail.com</p>
-            </div>
-          </div>
-
-          <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 bg-[#1DCD9F] rounded-full flex items-center justify-center">
-              <i class="fas fa-map-marker-alt text-white"></i>
-            </div>
-            <div>
-              <p class="text-sm text-gray-400">Location</p>
-              <p class="text-white">Dhaka, Bangladesh</p>
-            </div>
-          </div>
-          
-          <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 bg-[#1DCD9F] rounded-full flex items-center justify-center">
-              <i class="fas fa-clock text-white"></i>
-            </div>
-            <div>
-              <p class="text-sm text-gray-400">Response Time</p>
-              <p class="text-white">Within 24 hours</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Contact Form -->
-      <div class="bg-white text-black rounded-2xl p-8 shadow-xl">
-        <form id="contactForm" class="space-y-6">
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <label for="firstName" class="block text-sm font-medium mb-2">First Name <span style="color: red">*</span></label>
-              <input 
-                type="text" 
-                id="firstName" 
-                name="firstName" 
-                required
-                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1DCD9F] focus:border-transparent transition-all"
-                placeholder="John"
-              >
-            </div>
-            <div>
-              <label for="lastName" class="block text-sm font-medium mb-2">Last Name <span style="color: red">*</span></label>
-              <input
-                type="text"
-                id="lastName"
-                name="lastName"
-                required
-                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1DCD9F] focus:border-transparent transition-all"
-                placeholder="Doe"
-              >
-            </div>
-          </div>
-
-          <div>
-            <label for="email" class="block text-sm font-medium mb-2">Email <span style="color: red">*</span></label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1DCD9F] focus:border-transparent transition-all"
-              placeholder="john.doe@example.com"
-            >
-          </div>
-          
-          <div>
-            <label for="subject" class="block text-sm font-medium mb-2">Subject <span style="color: red">*</span></label>
-            <select 
-              id="subject" 
-              name="subject" 
-              required
-              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1DCD9F] focus:border-transparent transition-all"
-            >
-              <option value="">Select a subject</option>
-              <option value="project-inquiry">Project Inquiry</option>
-              <option value="job-opportunity">Job Opportunity</option>
-              <option value="collaboration">Collaboration</option>
-              <option value="general">General Message</option>
-            </select>
-          </div>
-          
-          <div>
-            <label for="message" class="block text-sm font-medium mb-2">Message <span style="color: red">*</span></label>
-            <textarea 
-              id="message" 
-              name="message" 
-              rows="5" 
-              required
-              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1DCD9F] focus:border-transparent transition-all resize-none"
-              placeholder="Tell me about your project or how I can help you..."
-            ></textarea>
-            <p class="text-xs text-gray-500 mt-1">
-              💡 Tip: Write a meaningful message with at least 3 words and 10 characters. Avoid random characters or excessive repetition.
-            </p>
-          </div>
-          
-          <input type="hidden" name="_subject" value="New message from Ann Naser Nabil Portfolio!" />
-          <input type="hidden" name="site" value="Ann Naser Nabil Portfolio" />
-          
-          <button 
-            type="submit" 
-            id="submitBtn"
-            class="w-full bg-[#1DCD9F] text-white py-3 px-6 rounded-lg font-semibold hover:bg-[#17b890] transition-all duration-300 transform hover:scale-105 focus:ring-2 focus:ring-[#1DCD9F] focus:ring-offset-2"
-          >
-            <span id="submitText">Send Message</span>
-            <span id="submitLoading" class="hidden">
-              <i class="fas fa-spinner fa-spin mr-2"></i>Sending...
-            </span>
-          </button>
-        </form>
-        
-        <!-- Success/Error Messages -->
-        <div id="formMessage" class="mt-4 p-4 rounded-lg hidden">
-          <p id="messageText"></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT SECTION -->
-<section id="contact" class="bg-black text-white py-20 px-6 flex items-center justify-center">
-  <div class="w-full max-w-4xl text-center flex flex-col items-center gap-6">
-    <!-- Subtitle -->
-    <p class="text-gray-400 text-lg">Let's connect and build something amazing!</p>
-
-    <!-- Email Link -->
-    <a href="mailto:ann.n.nabil@gmail.com" class="hover:text-gray-400 transition">
-      <h2 class="text-4xl font-bold mb-2">ann.n.nabil@gmail.com</h2>
-    </a>
-
-    <a href="https://github.com/AnnNaserNabil" target="_blank">
-<button
-  href="#"
-  class="flex overflow-hidden items-center text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-black text-white shadow hover:bg-black/90 h-9 px-4 py-2 max-w-52 whitespace-pre md:flex group relative w-full justify-center gap-2 rounded-md transition-all duration-300 ease-out hover:ring-2 hover:ring-black hover:ring-offset-2"
->
-  <span
-    class="absolute right-0 -mt-12 h-32 w-8 translate-x-12 rotate-12 bg-white opacity-10 transition-all duration-1000 ease-out group-hover:-translate-x-40"
-  ></span>
-  <div class="flex items-center">
-    <svg class="w-4 h-4 fill-current" viewBox="0 0 438.549 438.549">
-      <path
-        d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z"
-      ></path>
-    </svg>
-    <a href="https://github.com/AnnNaserNabil" target="_blank"><span class="ml-1 text-white">Star on GitHub</span></a>
-  </div>
-  <div class="ml-2 flex items-center gap-1 text-sm md:flex">
-    <svg
-      class="w-4 h-4 text-gray-500 transition-all duration-300 group-hover:text-yellow-300"
-      data-slot="icon"
-      aria-hidden="true"
-      fill="currentColor"
-      viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        clip-rule="evenodd"
-        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
-        fill-rule="evenodd"
-      ></path>
-    </svg>
-    <span
-      class="inline-block tabular-nums tracking-wider font-display font-medium text-white"
-      >8</span
-    >
-  </div>
-</button>
-</a>
-  </div>  
-</section>
     <a
       href="mailto:ann.n.nabil@gmail.com?subject=Let's Connect&body=Hi Ann,%0D%0A%0D%0AI wanted to get in touch with you..."
       class="fixed-email"
@@ -871,29 +609,50 @@
       ann.n.nabil@gmail.com
     </a>
 
-    
-    <!-- My other sites -->
-    <footer aria-label="My other sites" style="max-width:960px;margin:48px auto 32px;padding:0 20px;text-align:center;font:13px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(255,255,255,.6)">
-      <p style="margin:0 0 6px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:#1DCD9F">My other sites</p>
-      <nav style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px">
-        <a href="https://glyphsmith.dev/" rel="me" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(29,205,159,.45)">glyphsmith.dev</a>
-        <a href="https://ann.iam.bd/" rel="me" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(29,205,159,.45)">ann.iam.bd</a>
-        <a href="https://nabil.iam.bd/" rel="me" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(29,205,159,.45)">nabil.iam.bd</a>
-        <a href="https://nabil.dev.bd/" rel="me" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(29,205,159,.45)">nabil.dev.bd</a>
-        <a href="https://ubermensch.is-a.dev/" rel="me" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(29,205,159,.45)">ubermensch.is-a.dev</a>
-        <a href="https://ann-naser-nabil.github.io/" rel="me" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(29,205,159,.45)">ann-naser-nabil.github.io</a>
-      </nav>
-    </footer>
-
     <!-- Back to Top Button -->
-    <div class="wrapper">
-      <button class="back2top-button" id="backToTop">
-        <svg class="svgIcon" viewBox="0 0 384 512">
-          <path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/>
-        </svg>
-        <span class="button-label">Back to Top</span>
-      </button>
-    </div>
+    <button class="back2top-button" id="backToTop" type="button" aria-label="Back to Top">
+      <svg class="svgIcon" viewBox="0 0 384 512" aria-hidden="true">
+        <path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/>
+      </svg>
+    </button>
+
+    <!-- Chapter handoff + hallmark footer: generated from glyphsmith/family.json (family-markup.mjs) -->
+<nav class="gs-chapters" aria-label="Chapters of the story">
+  <a class="gs-plate gs-chapters__prev" href="https://ann.iam.bd/" rel="me" style="--gs-c:#FFB27A">
+    <span class="gs-chapters__mark"><span class="gs-chapters__arrow" aria-hidden="true">←</span> <span class="gs-vh">Previous: </span><b>Chapter III</b> · The research</span>
+    <span class="gs-chapters__domain">ann.iam.bd</span>
+    <span class="gs-chapters__line">Economics led me to text as evidence.</span>
+  </a>
+  <a class="gs-plate gs-chapters__next" href="https://nabil.dev.bd/" rel="me" style="--gs-c:#8DA6DB">
+    <span class="gs-chapters__mark"><span class="gs-vh">Next: </span><b>Chapter V</b> · The engineering <span class="gs-chapters__arrow" aria-hidden="true">→</span></span>
+    <span class="gs-chapters__domain">nabil.dev.bd</span>
+    <span class="gs-chapters__line">Then the systems have to stay up.</span>
+  </a>
+</nav>
+
+<!-- 4. hallmark footer with the story map -->
+<footer class="gs-foot">
+<div class="gs-foot__in">
+  <a class="gs-foot__hub" href="https://glyphsmith.dev/" rel="me"><svg viewBox="0 0 413.5 258" aria-hidden="true" focusable="false"><path d="M3.38 50.87L5.1 52.24L6.86 53.57L8.64 54.85L10.44 56.1L12.27 57.3L14.13 58.47L16 59.6L17.9 60.69L19.81 61.74L21.75 62.76L23.71 63.74L25.68 64.69L29.68 66.48L33.75 68.14L35.81 68.92L39.96 70.4L44.16 71.76L46.27 72.4L50.54 73.6L52.68 74.16L56.99 75.2L59.15 75.69L63.49 76.61L70.03 77.82L76.58 78.87L83.12 79.77L90.08 80.59L90.08 48L0 48L1.67 49.46ZM112 128L112 41L97.5 41L97.5 128ZM131.5 63L161.5 33L119.42 33L119.42 130L135.76 142.74L173.5 105ZM9.55 71.15L10.97 73.23L12.46 75.26L14.01 77.25L15.64 79.2L17.33 81.1L19.09 82.96L20.9 84.77L22.77 86.54L24.7 88.27L26.67 89.95L28.7 91.58L30.78 93.17L32.89 94.72L35.05 96.22L37.25 97.67L39.48 99.08L41.75 100.45L44.05 101.77L46.38 103.04L48.73 104.27L51.1 105.45L53.5 106.58L55.91 107.67L58.34 108.72L60.78 109.71L63.23 110.66L65.69 111.57L68.15 112.42L70.62 113.23L73.08 113.99L75.54 114.71L77.99 115.38L80.44 116L82.87 116.57L85.29 117.09L87.69 117.57L90.08 118L90.08 88.05L86.59 87.67L82.2 87.13L75.46 86.21L68.74 85.13L64.32 84.33L62.07 83.89L59.76 83.42L55.35 82.45L50.8 81.34L46.44 80.17L44.22 79.53L39.81 78.17L37.52 77.41L33.27 75.9L28.96 74.22L24.7 72.4L22.59 71.44L20.5 70.43L18.3 69.33L16.24 68.25L14.2 67.12L12.17 65.96L10.17 64.75L8.19 63.5L6.23 62.21L3.86 60.56L4.68 62.4L5.77 64.66L6.95 66.86L8.21 69.03ZM139.31 169.78L139.01 172.27L138.66 174.71L138.26 177.11L137.8 179.46L137.3 181.75L136.75 183.98L136.15 186.13L135.5 188.22L134.81 190.22L134.08 192.14L133.31 193.96L132.5 195.7L131.66 197.33L130.78 198.86L129.87 200.28L128.93 201.59L127.97 202.79L126.98 203.87L125.97 204.83L124.94 205.66L123.89 206.37L122.83 206.96L121.76 207.41L120.68 207.74L119.59 207.93L118.5 208L101 208L84.71 224.29L143.46 224.29L176.12 191.62L140 155.5L139.97 159.58L139.89 162.16L139.75 164.72L139.56 167.27ZM79 231.71L79 258L141.29 258L141.29 231.71ZM413.5 33L248.5 33L266.79 51.29L413.5 51.29ZM295.92 120.15L299.01 117.53L302.1 114.99L305.2 112.53L308.31 110.15L311.43 107.84L314.55 105.62L317.68 103.47L320.82 101.4L323.97 99.41L327.12 97.49L330.28 95.66L333.45 93.9L336.62 92.22L339.81 90.62L343 89.1L346.19 87.65L349.4 86.29L352.61 85L355.83 83.79L359.05 82.65L362.29 81.6L365.53 80.62L368.78 79.73L372.03 78.91L375.3 78.16L378.57 77.5L381.85 76.91L385.13 76.41L388.43 75.98L391.73 75.62L395.03 75.35L398.35 75.16L401.67 75.04L405 75L405 58.71L274.21 58.71L278.5 63L236.5 105L273.25 141.75L280.6 134.4L283.65 131.39L286.71 128.46L289.77 125.61L292.84 122.84ZM289.32 207.74L288.24 207.41L287.17 206.96L286.11 206.37L285.06 205.66L284.03 204.83L283.02 203.87L282.03 202.79L281.07 201.59L280.13 200.28L279.22 198.86L278.34 197.33L277.5 195.7L276.69 193.96L275.92 192.14L275.19 190.22L274.5 188.22L273.85 186.13L273.25 183.98L272.7 181.75L272.2 179.46L271.74 177.11L271.34 174.71L270.99 172.27L270.69 169.78L270.44 167.27L270.25 164.72L270.11 162.16L270.03 159.58L270 155.5L233.88 191.62L266.54 224.29L325.29 224.29L309 208L291.5 208L290.41 207.93ZM228.62 196.88L205 220.5L181.38 196.88L148.71 229.54L148.71 258L164.71 246L245.29 246L261.29 258L261.29 229.54ZM331 258L331 231.71L268.71 231.71L268.71 258ZM142 63L226 147L205 168L184 147L184 115.5L178.75 110.25L142 147L205 210L268 147L184 63L205 42L226 63L226 94.5L231.25 99.75L268 63L205 0Z"/></svg><span><span class="gs-foot__kicker">Part of the Glyphsmith family</span><span class="gs-foot__hubline">glyphsmith.dev — the research and engineering practice <span class="gs-foot__arrow" aria-hidden="true">→</span></span></span></a>
+  <div class="gs-map">
+    <h2 class="gs-map__h">The story so far</h2>
+    <ol class="gs-map__list" aria-label="The story so far">
+      <li class="gs-map__st is-forged" style="--gs-c:#D08A52"><a href="https://ubermensch.is-a.dev/" rel="me"><span class="gs-heat is-forged" aria-hidden="true"></span><span class="gs-map__n" aria-hidden="true">Ch. I</span><span class="gs-map__d" aria-hidden="true">ubermensch.is-a.dev</span><span class="gs-map__t" aria-hidden="true">The newsroom</span><span class="gs-vh">Chapter one, the newsroom, ubermensch.is-a.dev</span></a></li>
+      <li class="gs-map__st is-forged" style="--gs-c:#C98A52"><a href="https://ann-naser-nabil.github.io/" rel="me"><span class="gs-heat is-forged" aria-hidden="true"></span><span class="gs-map__n" aria-hidden="true">Ch. II</span><span class="gs-map__d" aria-hidden="true">ann-naser-nabil.github.io</span><span class="gs-map__t" aria-hidden="true">The economics</span><span class="gs-vh">Chapter two, the economics, ann-naser-nabil.github.io</span></a></li>
+      <li class="gs-map__st is-forged" style="--gs-c:#FFB27A"><a href="https://ann.iam.bd/" rel="me"><span class="gs-heat is-forged" aria-hidden="true"></span><span class="gs-map__n" aria-hidden="true">Ch. III</span><span class="gs-map__d" aria-hidden="true">ann.iam.bd</span><span class="gs-map__t" aria-hidden="true">The research</span><span class="gs-vh">Chapter three, the research, ann.iam.bd</span></a></li>
+      <li class="gs-map__st is-heating" style="--gs-c:#B98BC6"><span aria-current="page"><span class="gs-heat is-heating" aria-hidden="true"></span><span class="gs-map__n" aria-hidden="true">Ch. IV</span><span class="gs-map__d" aria-hidden="true">nabil.ami.bd</span><span class="gs-map__here" aria-hidden="true">you are here</span><span class="gs-vh">Chapter four, the automation, nabil.ami.bd, you are here</span></span></li>
+      <li class="gs-map__st is-cold" style="--gs-c:#8DA6DB"><a href="https://nabil.dev.bd/" rel="me"><span class="gs-heat is-cold" aria-hidden="true"></span><span class="gs-map__n" aria-hidden="true">Ch. V</span><span class="gs-map__d" aria-hidden="true">nabil.dev.bd</span><span class="gs-map__t" aria-hidden="true">The engineering</span><span class="gs-vh">Chapter five, the engineering, nabil.dev.bd</span></a></li>
+      <li class="gs-map__st is-cold" style="--gs-c:#F2E2A2"><a href="https://nabil.iam.bd/" rel="me"><span class="gs-heat is-cold" aria-hidden="true"></span><span class="gs-map__n" aria-hidden="true">Ch. VI</span><span class="gs-map__d" aria-hidden="true">nabil.iam.bd</span><span class="gs-map__t" aria-hidden="true">The journal</span><span class="gs-vh">Chapter six, the journal, nabil.iam.bd</span></a></li>
+      <li class="gs-map__st is-cold" style="--gs-c:#E2A33A"><a href="https://glyphsmith.dev/" rel="me"><svg class="gs-map__s" viewBox="0 0 413.5 258" aria-hidden="true" focusable="false"><path d="M3.38 50.87L5.1 52.24L6.86 53.57L8.64 54.85L10.44 56.1L12.27 57.3L14.13 58.47L16 59.6L17.9 60.69L19.81 61.74L21.75 62.76L23.71 63.74L25.68 64.69L29.68 66.48L33.75 68.14L35.81 68.92L39.96 70.4L44.16 71.76L46.27 72.4L50.54 73.6L52.68 74.16L56.99 75.2L59.15 75.69L63.49 76.61L70.03 77.82L76.58 78.87L83.12 79.77L90.08 80.59L90.08 48L0 48L1.67 49.46ZM112 128L112 41L97.5 41L97.5 128ZM131.5 63L161.5 33L119.42 33L119.42 130L135.76 142.74L173.5 105ZM9.55 71.15L10.97 73.23L12.46 75.26L14.01 77.25L15.64 79.2L17.33 81.1L19.09 82.96L20.9 84.77L22.77 86.54L24.7 88.27L26.67 89.95L28.7 91.58L30.78 93.17L32.89 94.72L35.05 96.22L37.25 97.67L39.48 99.08L41.75 100.45L44.05 101.77L46.38 103.04L48.73 104.27L51.1 105.45L53.5 106.58L55.91 107.67L58.34 108.72L60.78 109.71L63.23 110.66L65.69 111.57L68.15 112.42L70.62 113.23L73.08 113.99L75.54 114.71L77.99 115.38L80.44 116L82.87 116.57L85.29 117.09L87.69 117.57L90.08 118L90.08 88.05L86.59 87.67L82.2 87.13L75.46 86.21L68.74 85.13L64.32 84.33L62.07 83.89L59.76 83.42L55.35 82.45L50.8 81.34L46.44 80.17L44.22 79.53L39.81 78.17L37.52 77.41L33.27 75.9L28.96 74.22L24.7 72.4L22.59 71.44L20.5 70.43L18.3 69.33L16.24 68.25L14.2 67.12L12.17 65.96L10.17 64.75L8.19 63.5L6.23 62.21L3.86 60.56L4.68 62.4L5.77 64.66L6.95 66.86L8.21 69.03ZM139.31 169.78L139.01 172.27L138.66 174.71L138.26 177.11L137.8 179.46L137.3 181.75L136.75 183.98L136.15 186.13L135.5 188.22L134.81 190.22L134.08 192.14L133.31 193.96L132.5 195.7L131.66 197.33L130.78 198.86L129.87 200.28L128.93 201.59L127.97 202.79L126.98 203.87L125.97 204.83L124.94 205.66L123.89 206.37L122.83 206.96L121.76 207.41L120.68 207.74L119.59 207.93L118.5 208L101 208L84.71 224.29L143.46 224.29L176.12 191.62L140 155.5L139.97 159.58L139.89 162.16L139.75 164.72L139.56 167.27ZM79 231.71L79 258L141.29 258L141.29 231.71ZM413.5 33L248.5 33L266.79 51.29L413.5 51.29ZM295.92 120.15L299.01 117.53L302.1 114.99L305.2 112.53L308.31 110.15L311.43 107.84L314.55 105.62L317.68 103.47L320.82 101.4L323.97 99.41L327.12 97.49L330.28 95.66L333.45 93.9L336.62 92.22L339.81 90.62L343 89.1L346.19 87.65L349.4 86.29L352.61 85L355.83 83.79L359.05 82.65L362.29 81.6L365.53 80.62L368.78 79.73L372.03 78.91L375.3 78.16L378.57 77.5L381.85 76.91L385.13 76.41L388.43 75.98L391.73 75.62L395.03 75.35L398.35 75.16L401.67 75.04L405 75L405 58.71L274.21 58.71L278.5 63L236.5 105L273.25 141.75L280.6 134.4L283.65 131.39L286.71 128.46L289.77 125.61L292.84 122.84ZM289.32 207.74L288.24 207.41L287.17 206.96L286.11 206.37L285.06 205.66L284.03 204.83L283.02 203.87L282.03 202.79L281.07 201.59L280.13 200.28L279.22 198.86L278.34 197.33L277.5 195.7L276.69 193.96L275.92 192.14L275.19 190.22L274.5 188.22L273.85 186.13L273.25 183.98L272.7 181.75L272.2 179.46L271.74 177.11L271.34 174.71L270.99 172.27L270.69 169.78L270.44 167.27L270.25 164.72L270.11 162.16L270.03 159.58L270 155.5L233.88 191.62L266.54 224.29L325.29 224.29L309 208L291.5 208L290.41 207.93ZM228.62 196.88L205 220.5L181.38 196.88L148.71 229.54L148.71 258L164.71 246L245.29 246L261.29 258L261.29 229.54ZM331 258L331 231.71L268.71 231.71L268.71 258ZM142 63L226 147L205 168L184 147L184 115.5L178.75 110.25L142 147L205 210L268 147L184 63L205 42L226 63L226 94.5L231.25 99.75L268 63L205 0Z"/></svg><span class="gs-map__n" aria-hidden="true">Ch. VII</span><span class="gs-map__d" aria-hidden="true">glyphsmith.dev</span><span class="gs-map__t" aria-hidden="true">The forge</span><span class="gs-vh">Chapter seven, the forge, glyphsmith.dev</span></a></li>
+    </ol>
+  </div>
+  <div class="gs-foot__base">
+    <ul class="gs-legend" aria-label="Heat legend"><li><span class="gs-heat is-cold" aria-hidden="true"></span>cold</li><li><span class="gs-heat is-heating" aria-hidden="true"></span>heating</li><li><span class="gs-heat is-forged" aria-hidden="true"></span>forged</li></ul>
+    <p class="gs-foot__legal">© 2026 Ann Naser Nabil</p>
+  </div>
+</div>
+</footer>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>

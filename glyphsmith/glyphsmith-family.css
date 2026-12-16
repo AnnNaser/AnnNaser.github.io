@@ -1,0 +1,219 @@
+/* Glyphsmith family kit: tokens + shared components. VENDORED COPY.
+   Canonical source: glyphsmith repo, docs/family-kit/. Edit there, then re-copy into every site.
+   Never fork these rules per site; override from the site's own stylesheet.
+   The site's temper is chosen by data-gs-site="ann|blog|ami|dev|uber|academic" on <html> (or <body>). */
+
+@font-face { font-family: "Chakra Petch"; font-weight: 600; font-style: normal; font-display: swap; src: url("./fonts/chakra-petch-600.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 700; font-style: normal; font-display: swap; src: url("./fonts/chakra-petch-700.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("./fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("./fonts/inter-500.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("./fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("./fonts/jetbrains-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("./fonts/jetbrains-mono-500.woff2") format("woff2"); }
+
+/* ---------- 1.2 tokens (exact, from docs/family-redesign.md) ---------- */
+:root {
+  /* metal */
+  --gs-night: #141720;
+  --gs-night-2: #1B1F2A;
+  --gs-night-3: #262B38;
+  --gs-night-deep: #0E1016;
+  --gs-steel: #8A90A0;          /* lowest-contrast text allowed on night (5.6:1) */
+  --gs-ash: #EDE7DA;            /* body text on night */
+  --gs-ash-2: rgb(237 231 218 / .78);
+  --gs-hairline: rgb(237 231 218 / .08);
+  --gs-cold-steel: #3A4050;
+
+  /* heat */
+  --gs-gold: #E2A33A;
+  --gs-hot: #FFC15A;
+  --gs-ember: #FFD27A;
+  --gs-white-hot: #FFF4D6;
+  --gs-heat-orange: #FF9A4A;
+  --gs-heating-ink: #FFB27A;
+
+  /* paper (academic site, and print) */
+  --gs-paper: #F4EFE4;
+  --gs-paper-2: #EAE3D4;
+  --gs-ink: #141720;
+  --gs-ink-2: #4A4F5C;          /* 7.1:1 on paper */
+  --gs-ink-3: #5A5F6B;          /* 5.6:1 on paper, lowest allowed; --gs-steel FAILS on paper (2.8:1) */
+  --gs-oxide: #7A4416;
+
+  /* temper accents */
+  --gs-t-ember: #FFB27A;
+  --gs-t-straw: #F2E2A2;
+  --gs-t-purple: #B98BC6;
+  --gs-t-blue: #8DA6DB;
+  --gs-t-bronze: #D08A52;
+
+  /* type */
+  --gs-display: "Chakra Petch", system-ui, sans-serif;
+  --gs-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gs-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* shape and motion */
+  --gs-cut: 12px;               /* the S chamfer */
+  --gs-ease: cubic-bezier(.2, .7, .2, 1);
+  --gs-glide: cubic-bezier(.22, 1, .36, 1);
+  --gs-strike: cubic-bezier(.2, .9, .25, 1.3);
+
+  /* the accent every shared component uses; set per site below */
+  --gs-accent: var(--gs-gold);
+  --gs-accent-ink: var(--gs-night);       /* text on an accent fill */
+  --gs-accent-tint: rgb(226 163 58 / .08);
+  --gs-accent-line: rgb(226 163 58 / .38);
+}
+[data-gs-site="ann"]       { --gs-accent: var(--gs-t-ember);  --gs-accent-tint: rgb(255 178 122 / .08); --gs-accent-line: rgb(255 178 122 / .38); }
+[data-gs-site="blog"]      { --gs-accent: var(--gs-t-straw);  --gs-accent-tint: rgb(242 226 162 / .07); --gs-accent-line: rgb(242 226 162 / .34); }
+[data-gs-site="ami"]       { --gs-accent: var(--gs-t-purple); --gs-accent-tint: rgb(185 139 198 / .09); --gs-accent-line: rgb(185 139 198 / .40); }
+[data-gs-site="dev"]       { --gs-accent: var(--gs-t-blue);   --gs-accent-tint: rgb(141 166 219 / .08); --gs-accent-line: rgb(141 166 219 / .38); }
+[data-gs-site="uber"]      { --gs-accent: var(--gs-t-bronze); --gs-accent-tint: rgb(208 138 82 / .09);  --gs-accent-line: rgb(208 138 82 / .40); }
+[data-gs-site="academic"]  { --gs-accent: var(--gs-oxide); --gs-accent-ink: var(--gs-paper); --gs-accent-tint: rgb(122 68 22 / .07); --gs-accent-line: rgb(122 68 22 / .35); }
+.dark [data-gs-site="academic"], [data-gs-site="academic"].dark { --gs-accent: var(--gs-gold); --gs-accent-ink: var(--gs-night); --gs-accent-tint: rgb(226 163 58 / .08); --gs-accent-line: rgb(226 163 58 / .38); }
+
+/* ---------- surfaces the components draw on: night by default; paper on the academic site (light) or under .gs-paper ---------- */
+:root { --gs-fg: var(--gs-ash); --gs-fg-2: var(--gs-ash-2); --gs-fg-3: var(--gs-steel); --gs-s2: var(--gs-night-2); --gs-s3: var(--gs-night-3); --gs-line: var(--gs-hairline); --gs-foot-bg: var(--gs-night-deep); --gs-rail: var(--gs-cold-steel); --gs-hink: var(--gs-heating-ink); --gs-focus: var(--gs-accent); --gs-s-mark: var(--gs-gold); }
+[data-gs-site="academic"], .gs-paper { --gs-fg: var(--gs-ink); --gs-fg-2: var(--gs-ink-2); --gs-fg-3: var(--gs-ink-3); --gs-s2: var(--gs-paper); --gs-s3: var(--gs-paper-2); --gs-line: rgb(20 23 32 / .12); --gs-foot-bg: var(--gs-paper-2); --gs-rail: rgb(20 23 32 / .28); --gs-hink: #9A4A10; --gs-focus: var(--gs-oxide); --gs-s-mark: #B07A1E; }
+.gs-paper { --gs-accent: var(--gs-oxide); --gs-accent-ink: var(--gs-paper); --gs-accent-tint: rgb(122 68 22 / .07); --gs-accent-line: rgb(122 68 22 / .35); }
+.dark [data-gs-site="academic"], [data-gs-site="academic"].dark { --gs-fg: var(--gs-ash); --gs-fg-2: var(--gs-ash-2); --gs-fg-3: var(--gs-steel); --gs-s2: var(--gs-night-2); --gs-s3: var(--gs-night-3); --gs-line: var(--gs-hairline); --gs-foot-bg: var(--gs-night-deep); --gs-rail: var(--gs-cold-steel); --gs-hink: var(--gs-heating-ink); --gs-focus: var(--gs-accent); --gs-s-mark: var(--gs-gold); }
+
+.gs-vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+:where(.gs-lockup, .gs-foot, .gs-chapters, .gs-link) a:focus-visible, .gs-link:focus-visible { outline: 2px solid var(--gs-focus); outline-offset: 3px; }
+/* chamfered (clip-path) elements would clip an outline, so their focus ring is drawn inside */
+.gs-plate:focus-visible, .gs-btn:focus-visible, .gs-stamp:focus-visible, a:focus-visible > .gs-stamp { outline: none; box-shadow: inset 0 0 0 2px var(--gs-focus); }
+
+/* ---------- a. heat marker and pill ---------- */
+.gs-heat { display: inline-block; flex: none; width: 8px; height: 8px; transform: rotate(45deg); background: transparent; vertical-align: middle; }
+.gs-heat.is-cold { box-shadow: inset 0 0 0 1.5px rgb(138 144 160 / .6); }
+.gs-heat.is-heating { background: radial-gradient(circle, var(--gs-white-hot) 0 30%, var(--gs-heat-orange) 70%); box-shadow: 0 0 12px rgb(255 140 50 / .75); }
+.gs-heat.is-forged { background: var(--gs-c, var(--gs-accent)); box-shadow: 0 0 10px color-mix(in srgb, var(--gs-c, var(--gs-accent)) 55%, transparent); }
+.gs-pill {
+  display: inline-block; max-width: 14em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle;
+  padding: 4px 9px; font: 500 .62rem/1.3 var(--gs-mono); letter-spacing: .1em; text-transform: uppercase;
+}
+.gs-pill.is-cold { color: var(--gs-fg-3); border: 1px solid rgb(138 144 160 / .35); }
+.gs-pill.is-heating {
+  color: var(--gs-hink); border: 1px dashed rgb(255 150 70 / .6);
+  background: linear-gradient(90deg, transparent 20%, rgb(255 150 60 / .2) 50%, transparent 80%) 0 0 / 250% 100%, rgb(255 130 40 / .05);
+}
+.gs-pill.is-forged { color: var(--gs-accent); border: 1px solid var(--gs-accent-line); background: var(--gs-accent-tint); }
+
+/* ---------- b. stamp chip ---------- */
+.gs-stamp {
+  display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px;
+  font: 700 .72rem/1 var(--gs-display); letter-spacing: .04em; color: var(--gs-accent);
+  background: linear-gradient(180deg, var(--gs-s3), var(--gs-s2));
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+  box-shadow: inset 0 0 0 1px var(--gs-accent-line); transition: color .18s, background .18s;
+}
+.gs-stamp--wide { width: auto; padding: 0 12px; }
+a:hover > .gs-stamp, a.gs-stamp:hover { color: var(--gs-accent-ink); background: var(--gs-accent); }
+@media (max-width: 620px) { .gs-stamp:not(.gs-stamp--wide) { width: 32px; height: 32px; } }
+
+/* ---------- c. family lockup + chapter mark ---------- */
+.gs-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.gs-lockup__s { display: inline-flex; align-items: center; min-height: 44px; color: var(--gs-s-mark); transition: filter .2s; }
+.gs-lockup__s svg { display: block; height: 20px; width: auto; fill: currentColor; }
+.gs-lockup__s:hover { filter: brightness(1.2) drop-shadow(0 0 2px var(--gs-gold)); }
+.gs-chmark { font: 500 .6rem/1 var(--gs-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gs-fg-3); white-space: nowrap; }
+.gs-chmark b { font-weight: 500; color: var(--gs-accent); }
+@media (max-width: 620px) { .gs-chmark__t { display: none; } }
+.gs-opening { max-width: 40em; font: 400 1rem/1.6 var(--gs-body); color: var(--gs-fg-2); }
+.gs-opening__mark { display: block; margin-bottom: 8px; font: 500 .72rem/1.4 var(--gs-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gs-fg-3); }
+
+/* ---------- e. plate ---------- */
+.gs-plate {
+  display: block; background: var(--gs-s2); color: var(--gs-fg); box-shadow: inset 0 0 0 1px var(--gs-line);
+  clip-path: polygon(var(--gs-cut) 0, 100% 0, 100% calc(100% - var(--gs-cut)), calc(100% - var(--gs-cut)) 100%, 0 100%, 0 var(--gs-cut));
+  transition: background .2s, box-shadow .2s;
+}
+a.gs-plate { text-decoration: none; }
+a.gs-plate:hover, .gs-plate--hover:hover { background: var(--gs-s3); box-shadow: inset 0 0 0 1px var(--gs-accent-line); }
+
+/* ---------- f. buttons ---------- */
+.gs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  font: 600 .82rem/1 var(--gs-display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; border: 0;
+  clip-path: polygon(var(--gs-cut) 0, 100% 0, 100% calc(100% - var(--gs-cut)), calc(100% - var(--gs-cut)) 100%, 0 100%, 0 var(--gs-cut));
+  transition: background .2s, box-shadow .2s, filter .2s;
+}
+.gs-btn--hot { background: var(--gs-accent); color: var(--gs-accent-ink); }
+.gs-btn--hot:hover { filter: brightness(1.08); }
+.gs-btn--cold { background: var(--gs-s2); color: var(--gs-fg); box-shadow: inset 0 0 0 1px var(--gs-line); }
+.gs-btn--cold:hover { box-shadow: inset 0 0 0 1px var(--gs-accent-line); }
+
+/* ---------- g. link ---------- */
+.gs-link { color: var(--gs-fg); text-decoration: underline 1px var(--gs-accent-line); text-underline-offset: .22em; transition: text-decoration-color .2s; }
+.gs-link:hover { text-decoration: underline 2px var(--gs-accent); }
+
+/* ---------- N.3.3 chapter handoff ---------- */
+.gs-chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: var(--gs-foot-max, 1120px); margin: 0 auto; padding: 48px 16px; box-sizing: border-box; }
+.gs-chapters > * { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.gs-chapters__next { text-align: right; align-items: flex-end; }
+.gs-chapters__mark { font: 500 .62rem/1.4 var(--gs-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gs-fg-3); }
+.gs-chapters__mark b { font-weight: 500; color: var(--gs-c, var(--gs-accent)); }
+.gs-chapters__arrow { display: inline-block; transition: transform .2s var(--gs-glide); }
+a:hover .gs-chapters__arrow { transform: translateX(3px); }
+.gs-chapters__prev:hover .gs-chapters__arrow { transform: translateX(-3px); }
+.gs-chapters__domain { font: 600 1rem/1.3 var(--gs-display); color: var(--gs-fg); overflow-wrap: anywhere; }
+.gs-chapters__line { font: 400 .82rem/1.55 var(--gs-body); color: var(--gs-fg-2); }
+.gs-chapters .is-start { justify-content: center; }
+@media (max-width: 620px) {
+  .gs-chapters { grid-template-columns: 1fr; }
+  .gs-chapters__next { order: -1; }
+}
+
+/* ---------- d. hallmark footer ---------- */
+.gs-foot { background: var(--gs-foot-bg); color: var(--gs-fg); border-top: 1px solid var(--gs-accent-line); font: 400 .82rem/1.55 var(--gs-body); }
+.gs-foot__in { max-width: var(--gs-foot-max, 1120px); margin: 0 auto; padding: 32px 16px; box-sizing: border-box; }
+.gs-foot__in > * + * { border-top: 1px solid var(--gs-line); margin-top: 24px; padding-top: 24px; }
+.gs-foot a { color: inherit; text-decoration: none; }
+.gs-foot__hub { display: flex; align-items: center; gap: 16px; min-height: 44px; }
+.gs-foot__hub svg { flex: none; height: 28px; width: auto; fill: var(--gs-s-mark); }
+.gs-foot__hub span { display: block; }
+.gs-foot__kicker { font: 500 .62rem/1.4 var(--gs-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gs-fg-3); }
+.gs-foot__hubline { font: 600 1.05rem/1.35 var(--gs-display); color: var(--gs-fg); }
+.gs-foot__arrow { display: inline-block !important; transition: transform .2s var(--gs-glide); }
+.gs-foot__hub:hover .gs-foot__arrow { transform: translateX(2px); }
+.gs-foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: baseline; color: var(--gs-fg-2); }
+.gs-legend { display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; font: 500 .6rem/1 var(--gs-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gs-fg-3); }
+.gs-legend li { display: flex; align-items: center; gap: 8px; }
+.gs-foot__legal { margin: 0; }
+
+/* ---------- N.3.4 story map (inside .gs-foot, replaces the "My other sites" list styling) ---------- */
+.gs-map__h { margin: 0 0 16px; font: 500 .62rem/1.4 var(--gs-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gs-fg-3); }
+.gs-map__list { position: relative; margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.gs-map__list::before { content: ""; position: absolute; left: 3.5px; top: 22px; bottom: 22px; width: 1px; background: var(--gs-rail); }
+.gs-map__st > a, .gs-map__st > span { position: relative; display: grid; grid-template-columns: 8px 4.2em 1fr; align-items: center; gap: 4px 16px; min-height: 44px; }
+.gs-map__st .gs-heat.is-cold { background: var(--gs-foot-bg); box-shadow: inset 0 0 0 1.5px var(--gs-c); }
+.gs-map__s { width: 14px; height: auto; margin-left: -3px; fill: var(--gs-s-mark); }
+.gs-map__n { font: 500 .62rem/1.3 var(--gs-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gs-c); }
+.gs-map__d { font: 400 .82rem/1.3 var(--gs-mono); color: var(--gs-fg); overflow-wrap: anywhere; }
+.gs-map__t { grid-column: 3; font-size: .82rem; line-height: 1.3; color: var(--gs-fg-2); }
+.gs-map__here { grid-column: 3; font: 500 .6rem/1.3 var(--gs-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gs-hink); }
+.gs-map__st > a:hover .gs-map__d { text-decoration: underline 1px var(--gs-accent-line); text-underline-offset: .22em; }
+/* on paper the light tempers are low-contrast: station and handoff numerals fall back to ink, diamonds get an ink hairline */
+[data-gs-site="academic"] .gs-map__n, .gs-paper .gs-map__n, [data-gs-site="academic"] .gs-chapters__mark b, .gs-paper .gs-chapters__mark b { color: var(--gs-fg); }
+[data-gs-site="academic"] .gs-map .gs-heat.is-forged, .gs-paper .gs-map .gs-heat.is-forged { box-shadow: inset 0 0 0 1px rgb(20 23 32 / .35); }
+.dark [data-gs-site="academic"] .gs-map__n, [data-gs-site="academic"].dark .gs-map__n, .dark [data-gs-site="academic"] .gs-chapters__mark b, [data-gs-site="academic"].dark .gs-chapters__mark b { color: var(--gs-c); }
+.dark [data-gs-site="academic"] .gs-map .gs-heat.is-forged, [data-gs-site="academic"].dark .gs-map .gs-heat.is-forged { box-shadow: none; }
+@media (min-width: 1024px) {
+  .gs-map__list { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
+  .gs-map__list::before { left: 4px; right: 0; top: 4px; bottom: auto; width: auto; height: 1px; }
+  .gs-map__st > a, .gs-map__st > span { grid-template-columns: 1fr; align-items: start; align-content: start; gap: 8px; height: 100%; }
+  .gs-map__t, .gs-map__here { grid-column: 1; }
+  .gs-map__s { margin: -3px 0 0 -3px; }
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .gs-heat.is-heating { animation: gs-pulse 1.6s ease-in-out infinite; }
+  .gs-pill.is-heating { animation: gs-shimmer 3.2s ease-in-out infinite; }
+}
+@keyframes gs-pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+@keyframes gs-shimmer { from { background-position: 120% 0, 0 0; } to { background-position: -120% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  [class^="gs-"], [class*=" gs-"], [class^="gs-"] *, [class*=" gs-"] * { animation: none !important; transition: none !important; }
+}
+@media print { .gs-chapters, .gs-map { display: none; } }
