@@ -173,3 +173,13 @@ This project is open source and available under the [MIT License](LICENSE).
 - **GitHub**: [@ann-naser-nabil](#)
 - **Resume**: [Download Resume](/mnt/data/wd/10_project/projects/Project_11/Portfolio-main/assets/ANN%20NASER%20NABIL__RESUME.pdf)
 
+
+## Styles: regenerating `tw.css`
+
+The page uses a prebuilt Tailwind stylesheet (no runtime CDN compiler). After changing Tailwind classes in `index.html` or `script.js`, regenerate it once, locally:
+
+```sh
+npx tailwindcss@3.4.17 -i ./tw.input.css -o ./tw.css --content ./index.html,./script.js --minify
+```
+
+Commit both `tw.input.css` and `tw.css`. The family kit lives in `glyphsmith/` (vendored; see `glyphsmith/README.md`).

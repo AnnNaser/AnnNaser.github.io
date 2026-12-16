@@ -1,5 +1,4 @@
 /* Reset & basic setup */
-@import url('https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap');
 
 * {
     margin: 0;
@@ -7,7 +6,7 @@
     box-sizing: border-box;
   }
   body {
-    font-family: "Special Gothic Expanded One", sans-serif; 
+    font-family: system-ui, sans-serif; 
     background-color: #000;
     color: #fff;
     overflow: -moz-scrollbars-none; /* For Firefox */
@@ -86,7 +85,7 @@
 
 /* Font and base letter style */
 .loading-text span {
-  font-family: "Special Gothic Expanded One", sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 120px;
   color: rgba(255, 255, 255, 0.1);
   position: relative;
@@ -126,7 +125,7 @@
   letter-spacing: 3px;
   text-decoration: none;
   font-size: var(--fs-size);
-  font-family: "Special Gothic Expanded One", sans-serif;
+  font-family: system-ui, sans-serif;
   position: relative;
   text-transform: uppercase;
   color: transparent;
@@ -204,7 +203,7 @@
 
 /* Hero mail  */
 .fixed-email {
-  font-family: 'Special Gothic Expanded One', sans-serif;
+  font-family: system-ui, sans-serif;
   position: fixed;
   left: 0;
   top: 50%;
@@ -268,7 +267,7 @@
     color: #dcdcdc;
     width: 100%;
     max-width: 500px;
-    font-family: "Special Gothic Expanded One", sans-serif;    font-size: 1rem;
+    font-family: system-ui, sans-serif;    font-size: 1rem;
     overflow: auto;
     border-left: 4px solid #0d6efd;
     transition: transform 0.3s ease;
