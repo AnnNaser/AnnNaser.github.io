@@ -787,7 +787,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // GitHub API Integration
 document.addEventListener('DOMContentLoaded', function() {
-  const username = 'AnnNaserNabil';
+  const username = 'nabil0x';
   const endpoints = {
     user: `https://api.github.com/users/${username}`,
     repos: `https://api.github.com/users/${username}/repos`,
