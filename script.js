@@ -7,7 +7,7 @@ const HAS_GSAP = typeof window.gsap !== 'undefined';
 // Shared heat vocabulary (family spec 1.3a): status text -> cold | heating | forged.
 function heatOf(status) {
   if (!status) return 'forged';
-  if (/in (progress|development|revision)|preparing|draft|prototyp|building|wip|under review|submitted/i.test(status)) return 'heating';
+  if (/in (progress|development|revision)|prepar(ing|ation)|draft|prototyp|building|wip|under review|submitted/i.test(status)) return 'heating';
   if (/archiv|retired|deprecated|planning|planned|upcoming|idea/i.test(status)) return 'cold';
   return 'forged';
 }
