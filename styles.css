@@ -150,22 +150,36 @@ html:not(.js) #loading { display: none; }
 .ln-hero__hi {
   font: 500 .8rem/1 var(--gs-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--gs-accent);
 }
+/* the owner's signature name, restored: a wide expanded face in outline only,
+   with the original hover pass sweeping a filled copy across it */
+@font-face {
+  font-family: "Special Gothic Expanded One";
+  src: url("assets/fonts/special-gothic-expanded-one-latin.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
 .ln-name {
+  --ln-stroke: rgb(237 231 218 / .72);
   position: relative; display: inline-block;
-  font: 700 clamp(3rem, 8vw, 7.5rem)/.95 var(--gs-display);
-  letter-spacing: .015em; color: var(--gs-ash);
+  font: 400 clamp(1.9rem, 6.4vw, 5.6rem)/1.05 "Special Gothic Expanded One", var(--gs-display);
+  letter-spacing: .04em; text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ln-stroke);
   text-wrap: balance;
 }
 .ln-name__text { display: block; }
 /* the original hover: a purple pass sweeps across the name, ending on a cursor bar */
 .ln-name__hover {
-  position: absolute; inset: 0; display: block; color: var(--gs-accent);
-  border-right: 6px solid var(--gs-accent);
+  position: absolute; inset: 0; display: block;
+  color: var(--gs-accent); -webkit-text-stroke: 1.5px var(--gs-accent);
+  /* the cursor bar sits just outside the box, so the copy keeps the outline's exact width and line breaks */
+  margin-right: -6px; border-right: 6px solid var(--gs-accent);
   clip-path: inset(0 100% 0 0);
-  transition: clip-path .5s var(--gs-glide);
+  transition: clip-path .5s var(--gs-glide), filter .5s var(--gs-glide);
   pointer-events: none;
 }
-.ln-name:hover .ln-name__hover { clip-path: inset(0 0 0 0); }
+.ln-name:hover .ln-name__hover { clip-path: inset(0 0 0 0); filter: drop-shadow(0 0 23px rgb(185 139 198 / .55)); }
+/* browsers without text-stroke get a solid name instead of an invisible one */
+@supports not (-webkit-text-stroke: 1px black) { .ln-name { color: var(--gs-ash); } }
 .ln-hero__lead { margin: 24px 0 0; max-width: 40em; font-size: 1.0625rem; color: var(--gs-ash); }
 .ln-hero__opening { margin: 24px auto 0; text-align: center; }
 .ln-hero__opening .gs-opening__mark b, .ln-hero__opening .gs-opening__mark { color: var(--gs-steel); }
