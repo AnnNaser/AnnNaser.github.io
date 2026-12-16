@@ -89,7 +89,7 @@
 .gs-heat.is-heating { background: radial-gradient(circle, var(--gs-white-hot) 0 30%, var(--gs-heat-orange) 70%); box-shadow: 0 0 12px rgb(255 140 50 / .75); }
 .gs-heat.is-forged { background: var(--gs-c, var(--gs-accent)); box-shadow: 0 0 10px color-mix(in srgb, var(--gs-c, var(--gs-accent)) 55%, transparent); }
 .gs-pill {
-  display: inline-block; max-width: 14em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle;
+  display: inline-block; max-width: 18em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle;
   padding: 4px 9px; font: 500 .62rem/1.3 var(--gs-mono); letter-spacing: .1em; text-transform: uppercase;
 }
 .gs-pill.is-cold { color: var(--gs-fg-3); border: 1px solid rgb(138 144 160 / .35); }
@@ -158,6 +158,8 @@ a:hover .gs-chapters__arrow { transform: translateX(3px); }
 .gs-chapters__prev:hover .gs-chapters__arrow { transform: translateX(-3px); }
 .gs-chapters__domain { font: 600 1rem/1.3 var(--gs-display); color: var(--gs-fg); overflow-wrap: anywhere; }
 .gs-chapters__line { font: 400 .82rem/1.55 var(--gs-body); color: var(--gs-fg-2); }
+/* steel on a hovered plate (night-3) is 4.43:1, under the 4.5 floor: lift secondary text one step on hover */
+a.gs-plate:hover, .gs-plate--hover:hover { --gs-fg-3: var(--gs-fg-2); }
 .gs-chapters .is-start { justify-content: center; }
 @media (max-width: 620px) {
   .gs-chapters { grid-template-columns: 1fr; }
@@ -203,6 +205,7 @@ a:hover .gs-chapters__arrow { transform: translateX(3px); }
   .gs-map__list::before { left: 4px; right: 0; top: 4px; bottom: auto; width: auto; height: 1px; }
   .gs-map__st > a, .gs-map__st > span { grid-template-columns: 1fr; align-items: start; align-content: start; gap: 8px; height: 100%; }
   .gs-map__t, .gs-map__here { grid-column: 1; }
+  .gs-map__d { font-size: .72rem; }
   .gs-map__s { margin: -3px 0 0 -3px; }
 }
 
