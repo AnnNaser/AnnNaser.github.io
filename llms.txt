@@ -1,0 +1,51 @@
+# Ann Naser Nabil: automation portfolio (nabil.ami.bd)
+
+> nabil.ami.bd is the automation portfolio of Ann Naser Nabil, a researcher and AI systems builder based in Dhaka, Bangladesh. It is Chapter IV ("The automation") of the Glyphsmith family, whose hub is https://glyphsmith.dev. Research needs pipelines that run without me; this site is the automation work: n8n workflows, APIs, webhooks and agents that do the repetitive part.
+
+Ann Naser Nabil is lead technical architect at Doshomik IELTS (2026–present), an AI engineer at B2G Soft and Research Operation Lead at ResearchDen (Bangla NLP), while completing an MSc in Economics at Jahangirnagar University. Contact: ann.n.nabil@gmail.com. Commissions go through Glyphsmith: https://glyphsmith.dev/#contact
+
+## Experience
+- Lead Technical Architect, Doshomik IELTS (2026–present): built the first version end to end; sets its technical direction, including the AI learning infrastructure. https://doshomikielts.com
+- AI Engineer, B2G Soft (present)
+- Research Operation Lead, ResearchDen (present): Bangla NLP, with the ResearchDen team
+- Automation Operation Specialist, Khub Soja, Dhaka (Oct 2024–2026): designed and maintained 20+ automation workflows using n8n, integrating 10+ APIs and webhooks; built Gmail automation systems, social media automation pipelines and event-driven processes connecting multiple platforms
+- Data Science Intern, Somikoron AI, remote (NY, USA) (Jan–Jul 2024): an NLP-based news recommendation system with spaCy and NLTK over 50,000+ articles; an automated real-time data extraction pipeline in Python and SQL covering 50+ countries, cutting manual processing time by 75%
+
+## Education
+- MSc in Economics, Jahangirnagar University (Nov 2024–present, completing)
+- BSc in Economics, Jahangirnagar University (2018–2024)
+- Physics studies, Shahjalal University of Science and Technology (Feb–Dec 2017)
+
+## Projects
+- [KOKORO](https://github.com/nabil0x/KOKORO): Shipped. A CLI AI assistant with long-term memory: a hybrid RAG memory combining vector search and keyword retrieval. Python, DuckDB, RAG, multi-LLM.
+- [World Builder Engine](https://github.com/nabil0x/worldBuilder): Shipped. An autonomous multi-agent system (5 specialised agents) that generates fantasy worlds: maps, characters, factions and economic systems. React, TypeScript, Vite, D3.js.
+- [ML Model Visualizer](https://github.com/nabil0x/ml-model-visualizer): Shipped. Interactive graph-based exploration of machine learning model architectures. React, FastAPI, D3.js, React Flow, Celery, Docker.
+- [NLP News Recommendation System](https://github.com/nabil0x/news_aggregator): Shipped. spaCy and NLTK over 50,000+ articles, with a real-time extraction pipeline covering 50+ countries.
+- [SocialFlow](https://nabil0x.github.io/SocialFlow/): In development. A platform for social media and marketing automation. Hub page: https://tools.glyphsmith.dev/socialflow
+- Multi-Agent Orchestrator: In development. An orchestrator using Kilo, OpenCode and Qwen Code to build automation products for social media and marketing.
+
+## What I work with
+- Automation: n8n, APIs, webhooks, workflow automation, event-driven systems
+- Languages: Python, SQL, Bash, JavaScript
+- ML and AI: NLP, predictive modelling, deep learning, TensorFlow, PyTorch, scikit-learn, RAG, agentic AI
+- Tools and data: Git, JupyterLab, Flask, Streamlit, Docker, PostgreSQL, MySQL, SQLite, DuckDB
+
+## Pages
+- [Home](https://nabil.ami.bd/): About, journey, skills, projects and contact, on one page
+- [Blog](https://nabil.iam.bd/blog/): Automation, DevOps and productivity writing (Chapter VI)
+
+## The Glyphsmith family
+- https://glyphsmith.dev/: Hub. The research and engineering practice (full index: https://glyphsmith.dev/llms.txt)
+- https://ubermensch.is-a.dev/: Chapter I, the newsroom
+- https://ann-naser-nabil.github.io/: Chapter II, the economics (academic site)
+- https://ann.iam.bd/: Chapter III, the research
+- https://nabil.ami.bd/: Chapter IV, the automation (this site)
+- https://nabil.dev.bd/: Chapter V, the engineering notebook
+- https://nabil.iam.bd/: Chapter VI, the journal (blog)
+
+## Elsewhere
+- https://github.com/Nabil0x
+- https://www.linkedin.com/in/ann-naser-nabil/
+- https://scholar.google.com/citations?user=QtwobpUAAAAJ
+- https://orcid.org/0009-0006-3561-045X
+- https://x.com/ann_naser

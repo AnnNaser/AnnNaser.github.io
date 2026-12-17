@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# A plain-text guide to this site for AI assistants and LLMs: https://nabil.ami.bd/llms.txt
+# The family hub's guide: https://glyphsmith.dev/llms.txt
+
 Sitemap: https://nabil.ami.bd/sitemap.xml
